@@ -1,0 +1,3093 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PTA — Produto · Tráfego · Aquisição. Metodologia completa de construção de negócio digital.">
+<title>PTA — Produto · Tráfego · Aquisição</title>
+<!-- Nenhuma fonte externa. Só fontes que já vêm instaladas em qualquer
+     celular/computador (system-ui/Segoe UI/Roboto/SF Pro conforme o
+     aparelho). Isso elimina de vez qualquer risco de "fonte não
+     carregou" — não existe carregamento, a fonte já está no aparelho. -->
+<style>
+  :root{
+    --navy-950:#050507;
+    --navy-900:#0F0F15;
+    --navy-800:#161620;
+    --navy-700:#1E1E2A;
+    --navy-600:#262633;
+    --line:#353542;
+    --line-soft:rgba(255,215,0,0.05);
+    --cyan:#FFD700;
+    --cyan-bright:#FFF500;
+    --cyan-dim:#C9A500;
+    --accent:#5FE7DD;
+    --paper:#F9FAFB;
+    --muted:#9BA3B0;
+    --muted-2:#6B7280;
+    --font-display:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    --font-body:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    --font-mono:ui-monospace,'SF Mono','Cascadia Code','Roboto Mono','Courier New',monospace;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;scroll-behavior:auto !important;}
+  }
+
+  *{
+    box-sizing:border-box;margin:0;padding:0;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-wrap:break-word;word-wrap:break-word;
+  }
+
+  html{scroll-behavior:smooth;overflow-x:hidden;}
+
+  /* System fonts tendem a ser um pouco mais largas que fontes de
+     display customizadas — esse ajuste de rastreamento evita que
+     títulos grandes quebrem em pontos estranhos. Aplicado sempre,
+     já que agora não existe mais troca de fonte nenhuma. */
+  .hero h1,.pitch-headline,.mod-header h2{
+    letter-spacing:-0.5px;
+  }
+
+  h1,h2,h3,h4,h5,h6,p,span,div,pre,a,button,li{
+    overflow-wrap:break-word;
+  }
+
+  /* Hifenização automática só em texto corrido (parágrafos) — em
+     títulos grandes (font-display) ela quebra palavras no meio de
+     forma feia (ex: "marke-ting"). Nos títulos, a quebra de linha
+     normal já resolve o espaço; overflow-wrap acima continua como
+     rede de segurança pra nunca estourar a tela. */
+  h1,h2,h3{
+    hyphens:none;-webkit-hyphens:none;word-break:normal;overflow-wrap:break-word;
+  }
+
+  .pitch-section p,.page-block p,.mod-desc,.hero-sub{
+    hyphens:auto;-webkit-hyphens:auto;
+  }
+
+  pre{word-break:break-word;white-space:pre-wrap;}
+
+  body{
+    background:linear-gradient(180deg, #050507 0%, #0F0F15 50%, #050507 100%);
+    color:var(--paper);
+    font-family:var(--font-body);
+    line-height:1.65;
+    min-height:100vh;
+  }
+
+  /* Blindagem extra: qualquer item de flex/grid do layout nunca deve
+     forçar a página a estourar a largura da tela, mesmo com fonte de
+     fallback mais larga ou textos maiores que o previsto. */
+  .hero-pipeline .p-cell,
+  .dashboard-grid > *,
+  .example-row > *,
+  .definition-grid > *,
+  .growth-stats > *,
+  .stat-strip .stat,
+  .ratio-strip > *,
+  .checklist li,
+  .quiz-options > *,
+  .mini-bars .bar{
+    min-width:0;
+  }
+
+  img,svg,video,canvas{max-width:100%;height:auto;}
+
+  .app{display:grid;grid-template-columns:280px 1fr;min-height:100vh;}
+  @media (max-width:900px){.app{grid-template-columns:1fr;}}
+
+  .sidebar{
+    position:sticky;top:0;height:100vh;overflow-y:auto;overflow-x:hidden;
+    background:linear-gradient(180deg, #0F0F15 0%, #161620 100%);
+    border-right:1px solid var(--line);
+    padding:32px 24px 40px;
+    backdrop-filter:blur(25px);
+  }
+
+  @media (max-width:900px){
+    .sidebar{position:fixed;left:0;top:0;bottom:0;width:82vw;max-width:320px;z-index:60;
+      transform:translateX(-120%);transition:transform .35s cubic-bezier(.2,.9,.3,1);}
+    .sidebar.open{transform:translateX(0);}
+    .sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:55;backdrop-filter:blur(4px);}
+    .sidebar-overlay.show{display:block;}
+  }
+
+  .brand{display:flex;align-items:baseline;gap:10px;margin-bottom:6px;}
+  .brand-mark{
+    font-family:var(--font-display);font-weight:800;font-size:26px;letter-spacing:-1px;
+    color:var(--paper);
+  }
+  .brand-sub{font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:2px;font-weight:600;}
+  .brand-tag{font-family:var(--font-mono);font-size:11px;color:var(--muted-2);margin-bottom:32px;display:block;letter-spacing:1px;font-weight:500;}
+
+  .platform-menu{margin-top:12px;display:flex;flex-direction:column;gap:4px;}
+  .menu-item{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    background:transparent;border:none;color:var(--muted);font-family:var(--font-body);
+    font-size:14px;font-weight:600;padding:12px 14px;border-radius:10px;cursor:pointer;
+    transition:all .25s cubic-bezier(.2,.9,.3,1);position:relative;
+  }
+
+  .menu-item::before{
+    content:'';position:absolute;inset:0;background:rgba(255,215,0,0.04);border-radius:10px;
+    opacity:0;transition:opacity .25s ease;pointer-events:none;
+  }
+
+  .menu-item:hover{color:var(--paper);transform:translateX(4px);}
+  .menu-item:hover::before{opacity:1;}
+  .menu-item.active{color:var(--cyan);background:rgba(255,215,0,0.08);}
+  .menu-item .mi-icon{
+    width:28px;height:28px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    border:1.5px solid var(--line);border-radius:8px;font-size:13px;background:rgba(255,255,255,0.01);
+    transition:all .25s ease;font-weight:700;
+  }
+
+  .menu-item.active .mi-icon{
+    border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 12px rgba(255,215,0,0.3), inset 0 0 12px rgba(255,215,0,0.08);
+    background:rgba(255,215,0,0.1);
+  }
+
+  .menu-section-label{
+    font-family:var(--font-mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;
+    color:var(--muted-2);padding:20px 14px 8px;font-weight:700;
+  }
+
+  .module-wrap{margin-bottom:3px;}
+  .mod-toggle{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:none;color:var(--muted);font-family:var(--font-body);font-size:14px;font-weight:600;padding:12px 14px;border-radius:10px;cursor:pointer;transition:all .25s ease;position:relative;}
+
+  .mod-toggle::before{
+    content:'';position:absolute;inset:0;background:rgba(255,215,0,0.04);border-radius:10px;
+    opacity:0;transition:opacity .25s ease;pointer-events:none;
+  }
+
+  .mod-toggle:hover{color:var(--paper);transform:translateX(4px);}
+  .mod-toggle:hover::before{opacity:1;}
+  .mod-toggle.active{color:var(--cyan);background:rgba(255,215,0,0.08);}
+
+  .mod-toggle .mi-icon{
+    width:28px;height:28px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+    border:1.5px solid var(--line);border-radius:8px;font-size:13px;background:rgba(255,255,255,0.01);
+    transition:all .25s ease;font-weight:700;
+  }
+
+  .mod-toggle.active .mi-icon{
+    border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 12px rgba(255,215,0,0.3), inset 0 0 12px rgba(255,215,0,0.08);
+    background:rgba(255,215,0,0.1);
+  }
+
+  .mod-toggle .mi-caret{margin-left:auto;font-size:11px;color:var(--muted-2);transition:transform .3s cubic-bezier(.2,.9,.3,1);font-weight:700;}
+  .mod-toggle.expanded .mi-caret{transform:rotate(-90deg);}
+
+  .module-pages{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.2,.9,.3,1);padding-left:44px;display:flex;flex-direction:column;}
+  .module-pages.open{max-height:500px;}
+
+  .page-link{
+    display:block;padding:10px 12px;font-size:12.5px;font-weight:500;color:var(--muted);
+    border-left:2px solid transparent;cursor:pointer;transition:all .2s ease;
+  }
+
+  .page-link:hover{color:var(--paper);border-left-color:var(--cyan-dim);}
+  .page-link.active-page{color:var(--cyan);border-left-color:var(--cyan);font-weight:700;}
+
+  main{padding:0;overflow-x:hidden;}
+
+  .hero{
+    min-height:92vh;display:flex;flex-direction:column;justify-content:center;
+    padding:80px 8vw;position:relative;border-bottom:1px solid var(--line);
+  }
+
+  .hero-eyebrow{
+    font-family:var(--font-mono);font-size:11px;color:var(--cyan);letter-spacing:2.5px;
+    text-transform:uppercase;margin-bottom:28px;display:flex;align-items:center;gap:12px;font-weight:700;
+  }
+
+  .hero-eyebrow::before{
+    content:'';width:32px;height:1.5px;background:linear-gradient(90deg, var(--cyan) 0%, transparent 100%);
+  }
+
+  .hero h1{
+    font-family:var(--font-display);font-size:clamp(42px,8vw,88px);font-weight:800;
+    line-height:1.08;letter-spacing:-1px;max-width:980px;color:var(--paper);
+  }
+
+  .hero h1 .accent{
+    color:var(--cyan);
+    font-weight:800;
+    display:inline;
+  }
+
+  .hero-sub{
+    font-size:clamp(16px,2.2vw,20px);color:var(--muted);max-width:620px;margin-top:32px;
+    font-weight:500;line-height:1.8;
+  }
+
+  .hero-pipeline{
+    display:flex;gap:0;margin-top:64px;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;
+    max-width:760px;backdrop-filter:blur(10px);background:rgba(255,215,0,0.01);
+  }
+
+  .hero-pipeline .p-cell{
+    flex:1;padding:28px 28px;border-right:1.5px solid var(--line);
+    transition:all .3s ease;
+  }
+
+  .hero-pipeline .p-cell:hover{background:rgba(255,215,0,0.04);}
+  .hero-pipeline .p-cell:last-child{border-right:none;}
+  .hero-pipeline .p-letter{font-family:var(--font-display);font-size:32px;color:var(--cyan);font-weight:800;letter-spacing:-1px;}
+  .hero-pipeline .p-word{font-family:var(--font-mono);font-size:12px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:6px;font-weight:600;}
+
+  .section{padding:100px 8vw;border-bottom:1px solid var(--line);max-width:1280px;}
+  .section-tight{padding:80px 8vw;}
+
+  .mod-header{margin-bottom:56px;}
+  .mod-eyebrow{
+    font-family:var(--font-mono);font-size:11px;color:var(--cyan);letter-spacing:2px;
+    text-transform:uppercase;margin-bottom:18px;font-weight:700;
+  }
+
+  .mod-header h2{
+    font-family:var(--font-display);font-size:clamp(36px,5vw,56px);font-weight:800;
+    letter-spacing:-1px;color:var(--paper);
+  }
+
+  .mod-header .mod-desc{color:var(--muted);margin-top:18px;max-width:700px;font-size:17px;line-height:1.8;font-weight:500;}
+
+  .page-block{
+    border-top:1px solid var(--line-soft);padding-top:48px;margin-top:48px;
+  }
+
+  .page-tag{
+    font-family:var(--font-mono);font-size:10.5px;color:var(--muted-2);letter-spacing:1.5px;
+    text-transform:uppercase;margin-bottom:12px;font-weight:700;display:inline-block;padding:8px 12px;background:rgba(255,215,0,0.04);border-radius:6px;
+  }
+
+  .page-block h3{
+    font-family:var(--font-display);font-size:clamp(28px,4vw,42px);font-weight:800;
+    margin-bottom:24px;letter-spacing:-0.5px;color:var(--paper);
+  }
+
+  .page-block h4{
+    font-family:var(--font-display);font-size:20px;font-weight:800;margin:32px 0 14px;
+    color:var(--paper);letter-spacing:-0.3px;
+  }
+
+  .page-block p{color:#D1D8E0;margin-bottom:18px;max-width:800px;line-height:1.85;font-weight:500;}
+  .page-block p.lede{font-size:18px;color:var(--paper);line-height:1.8;font-weight:700;}
+
+  .note-small{
+    font-family:var(--font-mono);font-size:13px;color:var(--muted);font-style:italic;
+    margin:12px 0 24px;max-width:800px;line-height:1.7;font-weight:500;
+  }
+
+  .example-row{
+    display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 26px;
+  }
+  @media(max-width:700px){.example-row{grid-template-columns:1fr;}}
+
+  .example-card{
+    background:linear-gradient(135deg, rgba(255,215,0,0.03) 0%, transparent 100%);
+    border:1.5px solid var(--line);border-radius:12px;padding:22px;
+    transition:all .3s ease;backdrop-filter:blur(10px);
+  }
+
+  .example-card:hover{
+    border-color:var(--cyan-dim);background:linear-gradient(135deg, rgba(255,215,0,0.06) 0%, transparent 100%);
+    transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,215,0,0.08);
+  }
+
+  .example-card .ex-label{
+    font-family:var(--font-mono);font-size:11px;color:var(--cyan);letter-spacing:1.5px;
+    text-transform:uppercase;margin-bottom:8px;font-weight:800;
+  }
+
+  .example-card p{margin:0;font-size:15px;color:#D1D8E0;line-height:1.7;font-weight:600;}
+
+  .checklist{
+    list-style:none;margin:22px 0;border:1.5px solid var(--line);border-radius:12px;
+    overflow:hidden;max-width:700px;backdrop-filter:blur(10px);background:rgba(255,215,0,0.005);
+  }
+
+  .checklist li{
+    display:flex;align-items:flex-start;gap:14px;padding:14px 18px;
+    border-bottom:1px solid var(--line-soft);font-size:15px;color:#D1D8E0;cursor:pointer;
+    transition:all .2s ease;user-select:none;font-weight:600;
+  }
+
+  .checklist li:hover{background:rgba(255,215,0,0.03);}
+  .checklist li:last-child{border-bottom:none;}
+
+  .checklist li::before{
+    content:'';flex-shrink:0;width:20px;height:20px;margin-top:2px;
+    border:2px solid var(--cyan-dim);border-radius:6px;background:transparent;
+    display:flex;align-items:center;justify-content:center;transition:all .2s ease;
+  }
+
+  .checklist li.checked{color:var(--paper);font-weight:700;}
+  .checklist li.checked::before{
+    content:'✓';border-color:var(--cyan);background:var(--cyan);
+    color:#050507;box-shadow:0 0 12px rgba(255,215,0,0.3);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:11px;
+  }
+
+  .flow{
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:24px 0;
+    font-family:var(--font-mono);font-size:13px;color:var(--cyan);font-weight:700;
+  }
+
+  .flow span.step{
+    background:linear-gradient(135deg, rgba(255,215,0,0.08) 0%, transparent 100%);
+    border:1.5px solid var(--line);padding:8px 14px;border-radius:8px;
+    transition:all .2s ease;
+  }
+
+  .flow span.step:hover{border-color:var(--cyan);background:rgba(255,215,0,0.12);}
+  .flow span.arrow{color:var(--muted-2);font-weight:800;}
+
+  .stat-strip{
+    display:flex;flex-wrap:wrap;gap:0;border:1.5px solid var(--line);border-radius:12px;
+    overflow:hidden;margin:22px 0;max-width:800px;backdrop-filter:blur(10px);background:rgba(255,215,0,0.005);
+  }
+
+  .stat-strip .stat{
+    flex:1;min-width:140px;padding:20px;border-right:1.5px solid var(--line-soft);
+  }
+
+  .stat-strip .stat:last-child{border-right:none;}
+  .stat-strip .num{font-family:var(--font-display);font-size:28px;color:var(--paper);font-weight:800;letter-spacing:-1px;}
+  .stat-strip .lbl{font-family:var(--font-mono);font-size:11px;color:var(--muted);margin-top:6px;font-weight:700;letter-spacing:1px;}
+
+  .prompt-box{
+    background:linear-gradient(135deg, rgba(255,215,0,0.04) 0%, transparent 100%);
+    border:1.5px solid var(--cyan-dim);border-radius:12px;
+    padding:24px;margin:22px 0;max-width:800px;backdrop-filter:blur(10px);
+  }
+
+  .prompt-box .prompt-tag{
+    font-family:var(--font-mono);font-size:11px;color:var(--cyan);letter-spacing:1.5px;
+    text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:8px;font-weight:800;
+  }
+
+  .prompt-box pre{
+    font-family:var(--font-mono);font-size:13px;color:#D1D8E0;white-space:pre-wrap;
+    line-height:1.8;word-break:break-word;font-weight:500;
+  }
+
+  .step-list{counter-reset:step;margin:22px 0;max-width:800px;}
+  .step-list .step-item{
+    counter-increment:step;position:relative;padding:14px 0 14px 48px;border-bottom:1px solid var(--line-soft);
+  }
+
+  .step-list .step-item:last-child{border-bottom:none;}
+  .step-list .step-item::before{
+    content:counter(step,decimal-leading-zero);position:absolute;left:0;top:10px;
+    font-family:var(--font-mono);font-size:12px;color:var(--paper);
+    border:2px solid var(--cyan);border-radius:6px;width:32px;height:32px;
+    display:flex;align-items:center;justify-content:center;font-weight:800;
+    background:rgba(255,215,0,0.08);
+  }
+
+  .step-item strong{color:var(--paper);font-weight:800;}
+  .step-item p{margin:0;color:#D1D8E0;font-size:15px;line-height:1.7;font-weight:600;}
+
+  .quiz{
+    border:1.5px solid var(--line);border-radius:12px;padding:26px;margin:24px 0;
+    background:linear-gradient(135deg, rgba(255,215,0,0.02) 0%, transparent 100%);
+    max-width:800px;backdrop-filter:blur(10px);
+  }
+
+  .quiz .quiz-q{
+    font-family:var(--font-display);font-size:18px;margin-bottom:18px;color:var(--paper);font-weight:800;
+  }
+
+  .quiz-options{display:flex;flex-direction:column;gap:10px;}
+  .quiz-opt{
+    text-align:left;background:linear-gradient(135deg, rgba(255,215,0,0.03) 0%, transparent 100%);
+    border:1.5px solid var(--line);color:#D1D8E0;
+    padding:13px 16px;border-radius:10px;font-size:14px;cursor:pointer;font-family:var(--font-body);
+    transition:all .25s ease;font-weight:600;
+  }
+
+  .quiz-opt:hover{
+    border-color:var(--cyan-dim);color:var(--paper);
+    background:rgba(255,215,0,0.06);transform:translateX(2px);
+  }
+
+  .quiz-opt.chosen{
+    border-color:var(--cyan);background:rgba(255,215,0,0.12);color:var(--paper);
+    box-shadow:0 0 16px rgba(255,215,0,0.15);
+  }
+
+  .quiz-answer{
+    margin-top:18px;padding:16px;background:linear-gradient(135deg, rgba(95,231,221,0.06) 0%, transparent 100%);
+    border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+    font-size:14px;color:#D1D8E0;display:none;line-height:1.8;font-weight:600;
+  }
+
+  .quiz-answer.show{display:block;animation:slideIn .3s ease;}
+
+  @keyframes slideIn{from{opacity:0;transform:translateX(-10px);}to{opacity:1;transform:translateX(0);}}
+
+  .nicho-card{
+    border:1.5px solid var(--line);border-radius:12px;padding:28px;margin:22px 0;
+    background:linear-gradient(135deg, rgba(255,215,0,0.02) 0%, transparent 100%);
+    backdrop-filter:blur(10px);
+  }
+
+  .nicho-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;flex-wrap:wrap;}
+  .nicho-num{font-family:var(--font-mono);color:var(--cyan);font-size:13px;font-weight:800;}
+  .nicho-head h4{margin:0;font-size:22px;font-weight:800;color:var(--paper);}
+
+  .nicho-note{font-family:var(--font-mono);font-size:12px;color:var(--cyan-dim);margin-bottom:18px;font-weight:700;letter-spacing:0.5px;}
+
+  .sub-nicho{margin-bottom:20px;}
+  .sub-nicho .sn-title{font-weight:800;color:var(--paper);font-size:15px;margin-bottom:6px;font-family:var(--font-display);}
+  .sub-nicho p{font-size:14px;margin-bottom:6px;line-height:1.7;}
+  .sub-nicho .sn-ex{font-size:13px;color:var(--muted);font-style:italic;}
+
+  .why-box{
+    margin-top:18px;padding-top:18px;border-top:1.5px dashed var(--line);font-size:14px;
+    color:#D1D8E0;line-height:1.8;
+  }
+
+  .why-box strong{color:var(--cyan);}
+
+  .context-box{
+    border-left:3px solid var(--cyan);background:linear-gradient(90deg, rgba(255,215,0,0.06), transparent);
+    border-radius:0 10px 10px 0;padding:20px 24px;margin:22px 0;max-width:800px;
+    backdrop-filter:blur(10px);
+  }
+
+  .context-box .cb-label{
+    display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11px;
+    color:var(--cyan);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;font-weight:800;
+  }
+
+  .context-box p{margin:0;color:#D1D8E0;font-size:14px;line-height:1.8;font-weight:600;}
+
+  .result-panel{
+    border:1.5px solid var(--cyan-dim);border-radius:12px;padding:28px;margin-top:40px;
+    background:linear-gradient(135deg, rgba(95,231,221,0.04) 0%, transparent 100%);
+    backdrop-filter:blur(10px);
+  }
+
+  .result-panel .rp-tag{
+    font-family:var(--font-mono);font-size:11px;color:var(--cyan);letter-spacing:1.5px;
+    text-transform:uppercase;margin-bottom:12px;font-weight:800;
+  }
+
+  .result-panel ul{list-style:none;}
+  .result-panel li{padding:7px 0;font-size:15px;color:#D1D8E0;display:flex;gap:10px;font-weight:600;line-height:1.6;}
+  .result-panel li::before{content:'▸';color:var(--cyan);font-weight:800;font-size:16px;}
+
+  .cta-next{
+    display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:28px;
+    padding:16px 32px;background:linear-gradient(135deg, var(--cyan) 0%, #FFE55C 100%);
+    border:none;border-radius:10px;color:#050507;font-family:var(--font-display);font-size:15px;
+    letter-spacing:0.3px;text-align:center;
+    font-weight:800;cursor:pointer;transition:all .3s ease;
+  }
+
+  .cta-next:hover{
+    transform:translateY(-2px);
+  }
+
+  .cta-next:active{transform:translateY(0);}
+
+  .cta-next-eyebrow{
+    font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:1.5px;
+    text-transform:uppercase;margin-top:32px;margin-bottom:-8px;text-align:center;font-weight:700;
+  }
+
+  .footer{padding:80px 8vw;text-align:center;color:var(--muted-2);font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:1px;}
+
+  .coming-soon-block{padding:100px 8vw;text-align:center;color:var(--muted);}
+  .coming-soon-block .cs-code{font-family:var(--font-mono);color:var(--cyan);font-size:13px;letter-spacing:2px;margin-bottom:18px;font-weight:800;}
+  .coming-soon-block h3{font-family:var(--font-display);font-size:32px;color:var(--paper);margin-bottom:12px;text-transform:uppercase;letter-spacing:0.5px;font-weight:800;}
+
+  .mobile-bar{
+    display:none;position:sticky;top:0;z-index:50;background:linear-gradient(135deg, #0F0F15 0%, #161620 100%);
+    border-bottom:1px solid var(--line);padding:16px 18px;align-items:center;justify-content:space-between;
+    backdrop-filter:blur(20px);
+  }
+
+  .mobile-bar .brand-mark{font-size:20px;letter-spacing:-0.5px;white-space:nowrap;}
+
+  .menu-btn{
+    background:linear-gradient(135deg, #161620 0%, #1E1E2A 100%);
+    border:1.5px solid var(--line);border-radius:10px;padding:10px 16px;
+    color:var(--paper);font-size:13px;font-weight:700;display:flex;gap:10px;align-items:center;
+    cursor:pointer;transition:all .2s ease;
+  }
+
+  .menu-btn:active{transform:scale(0.95);}
+  .menu-btn:hover{border-color:var(--cyan-dim);}
+
+  .menu-btn-icon{display:flex;flex-direction:column;justify-content:center;gap:4px;width:18px;}
+  .menu-btn .bar{display:block;width:18px;height:2px;border-radius:2px;background:var(--cyan);}
+
+  .menu-btn-label{
+    font-family:var(--font-mono);font-size:11px;letter-spacing:1.5px;
+    text-transform:uppercase;color:var(--paper);font-weight:700;
+  }
+
+  @media (max-width:900px){
+    .mobile-bar{display:flex;}
+    .sidebar.open{transform:translateX(0);}
+  }
+
+  .intro-overlay{
+    position:fixed;inset:0;background:linear-gradient(135deg, #050507 0%, #0F0F15 100%);z-index:200;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    animation:introFadeOut 0.7s ease forwards;animation-delay:2.4s;
+  }
+
+  @keyframes introFadeOut{to{opacity:0;visibility:hidden;pointer-events:none;}}
+
+  .intro-overlay.hide{opacity:0;visibility:hidden;pointer-events:none;}
+
+  .intro-logo{
+    font-family:var(--font-display);font-size:clamp(52px,10vw,96px);color:var(--paper);
+    letter-spacing:-2px;opacity:0;animation:logoIn 0.8s ease forwards 0.15s;font-weight:800;
+  }
+
+  .intro-logo span{
+    color:var(--cyan);
+    font-weight:800;
+  }
+
+  @keyframes logoIn{to{opacity:1;}}
+
+  .intro-status{
+    font-family:var(--font-mono);font-size:12px;color:var(--muted);letter-spacing:1.5px;
+    margin-top:20px;opacity:0;animation:logoIn 0.8s ease forwards 0.5s;font-weight:700;
+  }
+
+  .intro-bar{
+    width:240px;height:2px;background:var(--line);margin-top:26px;overflow:hidden;
+    border-radius:2px;opacity:0;animation:logoIn 0.6s ease forwards 0.5s;
+  }
+
+  .intro-bar-fill{width:0%;height:100%;background:linear-gradient(90deg, var(--cyan) 0%, var(--accent) 100%);animation:fillBar 1.8s ease forwards 0.7s;}
+
+  @keyframes fillBar{to{width:100%;}}
+
+  .hero-eyebrow, .hero h1, .hero-sub, .hero-pipeline{
+    opacity:0;transform:translateY(20px);animation:heroIn 0.8s ease forwards;
+  }
+
+  .hero-eyebrow{animation-delay:2.2s;}
+  .hero h1{animation-delay:2.35s;}
+  .hero-sub{animation-delay:2.5s;}
+  .hero-pipeline{animation-delay:2.65s;}
+
+  @keyframes heroIn{to{opacity:1;transform:translateY(0);}}
+
+  .dashboard-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:42px;max-width:1000px;
+  }
+
+  @media (max-width:760px){.dashboard-grid{grid-template-columns:1fr;}}
+
+  .dash-card{
+    background:linear-gradient(135deg, rgba(255,215,0,0.03) 0%, transparent 100%);
+    border:1.5px solid var(--line);border-radius:14px;padding:26px;
+    backdrop-filter:blur(20px);
+    transition:all .3s ease;
+  }
+
+  .dash-card:hover{
+    border-color:var(--cyan-dim);
+  }
+
+  .dash-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+  .dash-title{font-family:var(--font-mono);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:800;}
+  .dash-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 2s ease-in-out infinite;}
+
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.5;}}
+
+  .pta-progress{display:flex;flex-direction:column;gap:14px;margin-bottom:18px;}
+  .pp-row{display:flex;align-items:center;gap:12px;}
+  .pp-letter{font-family:var(--font-display);font-size:16px;color:var(--paper);width:20px;font-weight:800;}
+  .pp-track{flex:1;height:8px;background:var(--navy-700);border-radius:6px;overflow:hidden;}
+  .pp-fill{height:100%;background:linear-gradient(90deg, var(--cyan-dim), var(--cyan));border-radius:6px;transition:width .4s ease;}
+  .pp-pct{font-family:var(--font-mono);font-size:12px;color:var(--muted);width:40px;text-align:right;font-weight:700;}
+
+  .dash-stat-line{display:flex;justify-content:space-between;align-items:baseline;padding-top:18px;border-top:1px solid var(--line-soft);}
+  .dash-stat-line .lbl{font-family:var(--font-mono);font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1px;}
+  .dash-stat-line .val{font-family:var(--font-display);font-size:20px;color:var(--paper);font-weight:800;}
+
+  .growth-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;}
+  .g-stat .g-num{font-family:var(--font-display);font-size:26px;color:var(--paper);font-weight:800;}
+  .g-stat .g-delta{font-family:var(--font-mono);font-size:12px;color:var(--accent);font-weight:800;}
+  .g-stat .g-lbl{font-family:var(--font-mono);font-size:10.5px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:1px;font-weight:700;}
+
+  .mini-bars{display:flex;align-items:flex-end;gap:6px;height:56px;}
+  .mini-bars .bar{flex:1;background:linear-gradient(180deg, var(--cyan) 0%, var(--cyan-dim) 100%);border-radius:3px 3px 0 0;opacity:0.8;transition:all .3s ease;}
+  .mini-bars .bar:hover{opacity:1;}
+
+  .pitch-section{margin-top:72px;padding-top:56px;border-top:1px solid var(--line);max-width:1000px;}
+  .pitch-headline{font-family:var(--font-display);font-size:clamp(28px,3.8vw,42px);line-height:1.15;margin-bottom:24px;font-weight:800;color:var(--paper);}
+
+  .pitch-section p{color:#D1D8E0;font-weight:600;margin-bottom:18px;max-width:900px;font-size:16px;line-height:1.8;}
+  .pitch-section p strong{color:var(--paper);font-weight:800;}
+
+  .ratio-strip{display:flex;flex-wrap:wrap;gap:16px;margin:28px 0 32px;max-width:900px;}
+  .ratio-card{
+    flex:1;min-width:160px;background:linear-gradient(135deg, rgba(255,215,0,0.04) 0%, transparent 100%);
+    border:1.5px solid var(--line);border-radius:12px;padding:22px;text-align:center;
+    transition:all .3s ease;backdrop-filter:blur(10px);
+  }
+
+  .ratio-card:hover{border-color:var(--cyan-dim);transform:translateY(-3px);box-shadow:0 12px 32px rgba(255,215,0,0.12);}
+
+  .ratio-card .rc-num{font-family:var(--font-display);font-size:38px;color:var(--cyan);text-shadow:0 0 16px rgba(255,215,0,0.4);font-weight:800;}
+  .ratio-card .rc-lbl{font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:6px;font-weight:700;}
+
+  .definition-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:28px 0 34px;}
+  @media(max-width:700px){.definition-grid{grid-template-columns:1fr;}}
+
+  .definition-card{
+    background:linear-gradient(135deg, rgba(255,215,0,0.03) 0%, transparent 100%);
+    border:1.5px solid var(--line);border-radius:12px;padding:24px;backdrop-filter:blur(10px);
+    transition:all .3s ease;
+  }
+
+  .definition-card:hover{border-color:var(--cyan-dim);transform:translateY(-2px);}
+
+  .definition-card .dc-title{
+    font-family:var(--font-display);color:var(--cyan);font-size:20px;
+    margin-bottom:10px;letter-spacing:-0.3px;font-weight:800;
+  }
+
+  .definition-card .dc-resumo{font-weight:800;color:var(--paper);margin-bottom:10px;font-size:15px;line-height:1.6;}
+  .definition-card .dc-ex{font-size:14px;color:var(--muted);line-height:1.8;font-weight:600;}
+
+  .flow-vertical{display:flex;flex-direction:column;align-items:flex-start;margin:32px 0;max-width:500px;}
+  .flow-vertical .fv-step{display:flex;align-items:center;gap:18px;}
+  .flow-vertical .fv-icon{
+    width:48px;height:48px;border-radius:10px;border:2px solid var(--cyan);
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+    flex-shrink:0;background:rgba(255,215,0,0.06);
+    transition:all .3s ease;
+  }
+
+  .flow-vertical .fv-label{
+    font-family:var(--font-display);font-size:19px;color:var(--paper);letter-spacing:-0.3px;font-weight:800;
+  }
+
+  .flow-vertical .fv-connector{width:2px;height:30px;background:linear-gradient(180deg, var(--cyan-dim) 0%, transparent 100%);margin-left:24px;}
+
+  .schema-block{
+    display:flex;flex-direction:column;gap:12px;margin:32px 0;padding:26px;
+    border:1.5px solid var(--cyan-dim);border-radius:12px;background:rgba(255,215,0,0.03);
+    max-width:580px;backdrop-filter:blur(10px);
+  }
+
+  .schema-block .sb-context{font-weight:800;color:var(--paper);font-size:16px;margin-bottom:8px;font-family:var(--font-display);}
+  .schema-row{display:flex;align-items:center;gap:16px;}
+  .schema-row .sr-num{
+    width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg, var(--cyan) 0%, #FFE55C 100%);
+    color:#050507;font-family:var(--font-display);font-size:15px;display:flex;
+    align-items:center;justify-content:center;flex-shrink:0;
+    font-weight:800;
+  }
+
+  .schema-row .sr-label{font-family:var(--font-display);font-size:18px;color:var(--paper);font-weight:800;}
+
+  .pitch-close{
+    font-family:var(--font-display);font-size:clamp(22px,3.2vw,32px);line-height:1.3;margin-top:40px;
+    color:var(--paper);letter-spacing:-0.5px;font-weight:800;
+  }
+
+  .view{display:none;}
+  .view.active{display:block;}
+
+  @media(max-width:900px){
+    .hero{padding:60px 6vw;}
+    .section{padding:80px 6vw;}
+    .hero-pipeline{max-width:100%;}
+  }
+
+  @media(max-width:640px){
+    .hero{padding:48px 5vw;}
+    .section{padding:60px 5vw;}
+    .hero h1{line-height:1.1;}
+    .hero-pipeline .p-cell{padding:16px 8px;}
+    .hero-pipeline .p-letter{font-size:24px;}
+    .hero-pipeline .p-word{font-size:10px;letter-spacing:0.5px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="intro-overlay" id="introOverlay">
+  <div class="intro-logo">P<span>T</span>A</div>
+  <div class="intro-status">CRIANDO SEU PRODUTO...</div>
+  <div class="intro-bar"><div class="intro-bar-fill"></div></div>
+</div>
+
+<div class="mobile-bar">
+  <span class="brand-mark">PTA</span>
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menu de navegação">
+    <span class="menu-btn-icon">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </span>
+    <span class="menu-btn-label">Menu</span>
+  </button>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay" role="presentation"></div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Menu principal">
+    <div class="brand">
+      <span class="brand-mark">PTA</span>
+      <span class="brand-sub">v.02</span>
+    </div>
+    <span class="brand-tag">Produto · Tráfego · Aquisição</span>
+
+    <nav class="platform-menu" id="mainNav">
+      <button class="menu-item active" data-view="dashboard" aria-label="Dashboard">
+        <span class="mi-icon">⌂</span> Dashboard
+      </button>
+
+      <div class="menu-section-label">Pilar P — Produto</div>
+
+      <div class="module-wrap">
+        <button class="menu-item mod-toggle expanded" data-mod="mod1" aria-label="Módulo 01 - Descoberta da Oportunidade" aria-expanded="true">
+          <span class="mi-icon">01</span> Descoberta <span class="mi-caret">▸</span>
+        </button>
+        <div class="module-pages open">
+          <a href="#mod1-p1" class="page-link" data-page="mod1-p1">01 · A fórmula PTA</a>
+          <a href="#mod1-p2" class="page-link" data-page="mod1-p2">02 · 4 tipos de nicho</a>
+          <a href="#mod1-p3" class="page-link" data-page="mod1-p3">03 · Validando nicho</a>
+          <a href="#mod1-p4" class="page-link" data-page="mod1-p4">04 · Encontrando a dor</a>
+          <a href="#mod1-p5" class="page-link" data-page="mod1-p5">05 · Escolhendo a dor</a>
+        </div>
+      </div>
+
+      <div class="module-wrap">
+        <button class="menu-item mod-toggle" data-mod="mod2" aria-label="Módulo 02 - Construção do Produto">
+          <span class="mi-icon">02</span> Construção <span class="mi-caret">▸</span>
+        </button>
+        <div class="module-pages">
+          <a href="#mod2-p1" class="page-link" data-page="mod2-p1">01 · O que é produto</a>
+          <a href="#mod2-p2" class="page-link" data-page="mod2-p2">02 · Dor em solução</a>
+          <a href="#mod2-p3" class="page-link" data-page="mod2-p3">03 · Estrutura</a>
+          <a href="#mod2-p4" class="page-link" data-page="mod2-p4">04 · Oferta irresistível</a>
+          <a href="#mod2-p5" class="page-link" data-page="mod2-p5">05 · Checklist final</a>
+        </div>
+      </div>
+
+      <div class="menu-section-label">Pilar T — Tráfego</div>
+
+      <div class="module-wrap">
+        <button class="menu-item mod-toggle" data-mod="mod3" aria-label="Módulo 03 - Fundamentos do Tráfego">
+          <span class="mi-icon">03</span> Fundamentos <span class="mi-caret">▸</span>
+        </button>
+        <div class="module-pages">
+          <a href="#mod3-p1" class="page-link" data-page="mod3-p1">01 · O que é tráfego</a>
+          <a href="#mod3-p2" class="page-link" data-page="mod3-p2">02 · Como funciona</a>
+          <a href="#mod3-p3" class="page-link" data-page="mod3-p3">03 · Tráfego pago</a>
+          <a href="#mod3-p4" class="page-link" data-page="mod3-p4">04 · Escolhendo plataforma</a>
+          <a href="#mod3-p5" class="page-link" data-page="mod3-p5">05 · Checklist final</a>
+        </div>
+      </div>
+
+      <div class="module-wrap">
+        <button class="menu-item mod-toggle" data-mod="mod4" aria-label="Módulo 04 - Público e Segmentação">
+          <span class="mi-icon">04</span> Público <span class="mi-caret">▸</span>
+        </button>
+        <div class="module-pages">
+          <a href="#mod4-p1" class="page-link" data-page="mod4-p1">01 · Quem é o comprador</a>
+          <a href="#mod4-p2" class="page-link" data-page="mod4-p2">02 · Encontrando o público certo</a>
+          <a href="#mod4-p3" class="page-link" data-page="mod4-p3">03 · Público qualificado</a>
+          <a href="#mod4-p4" class="page-link" data-page="mod4-p4">04 · Checklist final</a>
+        </div>
+      </div>
+
+      <div class="module-wrap">
+        <button class="menu-item mod-toggle" data-mod="mod5" aria-label="Módulo 05 - Criativos">
+          <span class="mi-icon">05</span> Criativos <span class="mi-caret">▸</span>
+        </button>
+        <div class="module-pages">
+          <a href="#mod5-p1" class="page-link" data-page="mod5-p1">01 · O que é um criativo</a>
+          <a href="#mod5-p2" class="page-link" data-page="mod5-p2">02 · Estrutura do criativo</a>
+          <a href="#mod5-p3" class="page-link" data-page="mod5-p3">03 · Criando com IA</a>
+          <a href="#mod5-p4" class="page-link" data-page="mod5-p4">04 · Criativo na prática</a>
+          <a href="#mod5-p5" class="page-link" data-page="mod5-p5">05 · Checklist final</a>
+        </div>
+      </div>
+
+      <div class="menu-section-label">Pilar A — Aquisição</div>
+
+      <div class="module-wrap">
+        <button class="menu-item mod-toggle" data-mod="mod6" aria-label="Módulo 06 - Aquisição">
+          <span class="mi-icon">06</span> Aquisição <span class="mi-caret">▸</span>
+        </button>
+        <div class="module-pages">
+          <a href="#mod6-p1" class="page-link" data-page="mod6-p1">01 · O que é aquisição</a>
+          <a href="#mod6-p2" class="page-link" data-page="mod6-p2">02 · Estrutura</a>
+          <a href="#mod6-p3" class="page-link" data-page="mod6-p3">03 · Landing Page</a>
+          <a href="#mod6-p4" class="page-link" data-page="mod6-p4">04 · Prompt para LP</a>
+          <a href="#mod6-p5" class="page-link" data-page="mod6-p5">05 · Revisão</a>
+        </div>
+      </div>
+
+      <div class="module-wrap">
+        <button class="menu-item mod-toggle" data-mod="mod7" aria-label="Módulo 07 - Campanhas e Métricas">
+          <span class="mi-icon">07</span> Campanhas <span class="mi-caret">▸</span>
+        </button>
+        <div class="module-pages">
+          <a href="#mod7-p1" class="page-link" data-page="mod7-p1">01 · Criando a campanha</a>
+          <a href="#mod7-p2" class="page-link" data-page="mod7-p2">02 · Lançamento na prática</a>
+          <a href="#mod7-p3" class="page-link" data-page="mod7-p3">03 · Entendendo as métricas</a>
+          <a href="#mod7-p4" class="page-link" data-page="mod7-p4">04 · Analisando os dados</a>
+          <a href="#mod7-p5" class="page-link" data-page="mod7-p5">05 · Testar · Validar · Otimizar</a>
+        </div>
+      </div>
+
+      <div class="module-wrap">
+        <button class="menu-item mod-toggle" data-mod="mod8" aria-label="Módulo 08 - Plano de Ação e Execução">
+          <span class="mi-icon">08</span> Plano de Ação <span class="mi-caret">▸</span>
+        </button>
+        <div class="module-pages">
+          <a href="#mod8-p1" class="page-link" data-page="mod8-p1">01 · Parabéns, você chegou até aqui</a>
+          <a href="#mod8-p2" class="page-link" data-page="mod8-p2">02 · Toda a metodologia</a>
+          <a href="#mod8-p3" class="page-link" data-page="mod8-p3">03 · Plano de ação (48h)</a>
+          <a href="#mod8-p4" class="page-link" data-page="mod8-p4">04 · Próximas coordenadas</a>
+        </div>
+      </div>
+
+      <div class="menu-section-label">Geral</div>
+      <button class="menu-item" data-view="checklist" aria-label="Checklist Geral">
+        <span class="mi-icon">✓</span> Checklist
+      </button>
+      <button class="menu-item" data-view="progress" aria-label="Meu Progresso">
+        <span class="mi-icon">▲</span> Progresso
+      </button>
+    </nav>
+  </aside>
+
+  <main role="main">
+
+    <div class="view active" id="view-dashboard">
+      <section class="hero" id="top">
+        <span class="hero-eyebrow">Metodologia de construção · não é mais um curso</span>
+        <h1>Você não vai <span class="accent">aprender</span> marketing digital.<br>Você vai <span class="accent">construir</span> um.</h1>
+        <p class="hero-sub">O PTA é uma metodologia passo a passo onde cada módulo termina com uma peça do seu negócio pronta — não com mais uma anotação na cabeça. Do zero até uma estrutura completa de produto, tráfego e aquisição.</p>
+
+        <div class="hero-pipeline">
+          <div class="p-cell">
+            <div class="p-letter">P</div>
+            <div class="p-word">Produto</div>
+          </div>
+          <div class="p-cell">
+            <div class="p-letter">T</div>
+            <div class="p-word">Tráfego</div>
+          </div>
+          <div class="p-cell">
+            <div class="p-letter">A</div>
+            <div class="p-word">Aquisição</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="dash-card">
+            <div class="dash-head">
+              <span class="dash-title">Painel do Método</span>
+              <span class="dash-dot"></span>
+            </div>
+            <div class="pta-progress">
+              <div class="pp-row">
+                <span class="pp-letter">P</span>
+                <div class="pp-track"><div class="pp-fill" style="width:100%;"></div></div>
+                <span class="pp-pct">100%</span>
+              </div>
+              <div class="pp-row">
+                <span class="pp-letter">T</span>
+                <div class="pp-track"><div class="pp-fill" style="width:100%;"></div></div>
+                <span class="pp-pct">100%</span>
+              </div>
+              <div class="pp-row">
+                <span class="pp-letter">A</span>
+                <div class="pp-track"><div class="pp-fill" style="width:100%;"></div></div>
+                <span class="pp-pct">100%</span>
+              </div>
+            </div>
+            <div class="dash-stat-line">
+              <span class="lbl">Módulos concluídos</span>
+              <span class="val">8 / 8</span>
+            </div>
+          </div>
+
+          <div class="dash-card">
+            <div class="dash-head">
+              <span class="dash-title">Crescimento · 7 dias</span>
+              <span class="dash-dot"></span>
+            </div>
+            <div class="growth-stats">
+              <div class="g-stat">
+                <div class="g-num">6.472</div>
+                <div class="g-delta">▲ 34%</div>
+                <div class="g-lbl">Tráfego</div>
+              </div>
+              <div class="g-stat">
+                <div class="g-num">312</div>
+                <div class="g-delta">▲ 28%</div>
+                <div class="g-lbl">Conversões</div>
+              </div>
+            </div>
+            <div class="mini-bars">
+              <div class="bar" style="height:35%;"></div>
+              <div class="bar" style="height:48%;"></div>
+              <div class="bar" style="height:40%;"></div>
+              <div class="bar" style="height:62%;"></div>
+              <div class="bar" style="height:55%;"></div>
+              <div class="bar" style="height:78%;"></div>
+              <div class="bar" style="height:100%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pitch-section">
+          <h3 class="pitch-headline">Vamos direto ao ponto.</h3>
+          <p>Por incrível que pareça, esse treinamento parece grande — mas na real, ele é isso aqui:</p>
+
+          <div class="ratio-strip">
+            <div class="ratio-card">
+              <div class="rc-num">70%</div>
+              <div class="rc-lbl">Metodologia pronta</div>
+            </div>
+            <div class="ratio-card">
+              <div class="rc-num">20%</div>
+              <div class="rc-lbl">Prática · passo a passo</div>
+            </div>
+            <div class="ratio-card">
+              <div class="rc-num">10%</div>
+              <div class="rc-lbl">Teoria</div>
+            </div>
+          </div>
+
+          <p>Aplicando a metodologia pronta que você vai encontrar aqui, termina este treinamento com <strong>toda a estrutura do marketing digital pronta</strong> — e a sua operação rodando no ar.</p>
+
+          <p>E outra coisa: você <strong>não precisa aparecer</strong>. Mesmo sendo iniciante, aplicando exatamente a estratégia que vou te entregar, você vende no anônimo.</p>
+
+          <p>Vou te passar toda a estratégia pra sair do <strong>R$ 0 aos R$ 10k</strong> no marketing digital. No caso:</p>
+
+          <div class="definition-grid">
+            <div class="definition-card">
+              <div class="dc-title">✦ O Produto</div>
+              <div class="dc-resumo">A solução que você vende pra resolver um problema.</div>
+              <div class="dc-ex">E-book · Curso · Software · Template.</div>
+            </div>
+            <div class="definition-card">
+              <div class="dc-title">✦ A Estratégia</div>
+              <div class="dc-resumo">Criar anúncios, levar pessoas pra uma página, converter visitas em clientes.</div>
+              <div class="dc-ex">Objetivo → Estratégia → Ação → Resultado.</div>
+            </div>
+            <div class="definition-card">
+              <div class="dc-title">✦ Plano de Ação</div>
+              <div class="dc-resumo">A lista de passos que você executa pra colocar uma estratégia em prática.</div>
+              <div class="dc-ex">Criar oferta → Criar página → Produzir anúncio → Publicar → Analisar.</div>
+            </div>
+            <div class="definition-card">
+              <div class="dc-title">✦ Metodologia</div>
+              <div class="dc-resumo">Um conjunto organizado de passos e regras pra fazer algo e chegar a um resultado.</div>
+              <div class="dc-ex">Um método completo, testado, que qualquer pessoa consegue seguir.</div>
+            </div>
+          </div>
+
+          <p>A essência do PTA é simples:</p>
+
+          <div class="flow-vertical">
+            <div class="fv-step">
+              <div class="fv-icon">📣</div>
+              <div class="fv-label">Anúncio</div>
+            </div>
+            <div class="fv-connector"></div>
+            <div class="fv-step">
+              <div class="fv-icon">🖥</div>
+              <div class="fv-label">Página de Vendas</div>
+            </div>
+            <div class="fv-connector"></div>
+            <div class="fv-step">
+              <div class="fv-icon">💳</div>
+              <div class="fv-label">Checkout</div>
+            </div>
+            <div class="fv-connector"></div>
+            <div class="fv-step">
+              <div class="fv-icon">💰</div>
+              <div class="fv-label">Vendas</div>
+            </div>
+          </div>
+
+          <p>Você vai colocar a mão na massa de verdade. Tudo prático. Fica até o final.</p>
+
+          <div class="schema-block">
+            <div class="sb-context">Vender rápido, como iniciante:</div>
+            <div class="schema-row">
+              <span class="sr-num">1</span>
+              <span class="sr-label">Produto</span>
+            </div>
+            <div class="schema-row">
+              <span class="sr-num">2</span>
+              <span class="sr-label">Tráfego</span>
+            </div>
+            <div class="schema-row">
+              <span class="sr-num">3</span>
+              <span class="sr-label">Aquisição</span>
+            </div>
+          </div>
+
+          <p class="pitch-close">VAMOS COLOCAR A MÃO NA MASSA E NA PRÁTICA.</p>
+
+          <button class="cta-next" onclick="pta_goView('modules')">Começar pelo Módulo 01 →</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="view" id="view-modules">
+      <section class="section" id="mod1">
+        <div class="mod-header">
+          <div class="mod-eyebrow">Pilar P — Produto · Módulo 01</div>
+          <h2>Descoberta da Oportunidade</h2>
+          <p class="mod-desc">Antes de criar qualquer coisa, você precisa saber exatamente onde vai bater o martelo. Este módulo entrega o nicho, a validação e a dor específica que vai virar seu produto.</p>
+        </div>
+
+        <div id="mod1-p1" class="page-block">
+          <div class="page-tag">Página 01</div>
+          <h3>A fórmula que vamos usar</h3>
+          <p class="lede">Vamos direto ao ponto. Não existe dinheiro fácil — isso aqui é trabalho de verdade. A partir de agora, você recebe a metodologia inteira, pronta.</p>
+
+          <p>Tudo que você vai construir segue uma fórmula de três letras: <strong>P.T.A.</strong></p>
+
+          <h4>P — Produto</h4>
+          <p>É aquilo que você vai vender, a oferta que você coloca na frente do cliente. A primeira peça — sem ela, não existe negócio.</p>
+
+          <h4>T — Tráfego</h4>
+          <p>Tráfego é <strong>pessoas</strong>. É o fluxo de gente interessada chegando até a sua oferta. Veja como isso se comporta em números reais:</p>
+
+          <div class="stat-strip">
+            <div class="stat">
+              <div class="num">10.000</div>
+              <div class="lbl">viram o anúncio</div>
+            </div>
+            <div class="stat">
+              <div class="num">500</div>
+              <div class="lbl">clicaram no CTA</div>
+            </div>
+            <div class="stat">
+              <div class="num">50</div>
+              <div class="lbl">iniciaram checkout</div>
+            </div>
+            <div class="stat">
+              <div class="num">12</div>
+              <div class="lbl">compraram</div>
+            </div>
+          </div>
+
+          <p>A sequência mostra o papel exato do tráfego:</p>
+          <div class="flow">
+            <span class="step">Pessoas</span><span class="arrow">→</span>
+            <span class="step">Cliques</span><span class="arrow">→</span>
+            <span class="step">Checkout</span><span class="arrow">→</span>
+            <span class="step">Compras</span>
+          </div>
+
+          <h4>A — Aquisição</h4>
+          <p>Aquisição é converter esse tráfego — essas pessoas chegando até um destino — em compradores. Usando o mesmo grupo de 10.000 pessoas, com uma aquisição bem estruturada:</p>
+
+          <div class="stat-strip">
+            <div class="stat">
+              <div class="num">10.000</div>
+              <div class="lbl">viram o anúncio</div>
+            </div>
+            <div class="stat">
+              <div class="num">600</div>
+              <div class="lbl">clicaram no CTA</div>
+            </div>
+            <div class="stat">
+              <div class="num">80</div>
+              <div class="lbl">chegaram ao checkout</div>
+            </div>
+            <div class="stat">
+              <div class="num">15</div>
+              <div class="lbl">compraram</div>
+            </div>
+          </div>
+
+          <h4>O que faz um produto vender?</h4>
+          <p>Um produto não vende porque é bonito, grande ou cheio de módulos. Ele vende porque <strong>resolve uma dor</strong>.</p>
+
+          <div class="example-row">
+            <div class="example-card">
+              <div class="ex-label">Exemplo 01</div>
+              <p>Um curso de "1000 receitas veganas" vende muito menos que um curso de "receita de bolo de caneca em 3 minutos pra quem não sabe cozinhar". O segundo resolve uma dor específica e imediata.</p>
+            </div>
+            <div class="example-card">
+              <div class="ex-label">Exemplo 02</div>
+              <p>Ninguém compra "aprenda finanças" só por curiosidade. As pessoas compram "como sair do vermelho em 30 dias" porque estão endividadas agora.</p>
+            </div>
+          </div>
+
+          <div class="page-tag" style="margin-top:30px;">Checklist da página</div>
+          <ul class="checklist">
+            <li>Entendi o conceito de dor</li>
+            <li>Entendi o conceito de solução</li>
+            <li>Estou pronto para encontrar uma dor</li>
+          </ul>
+        </div>
+
+        <div id="mod1-p2" class="page-block">
+          <div class="page-tag">Página 02</div>
+          <h3>Os 4 tipos de nicho que mais dão certo</h3>
+          <p class="lede">Não existe dinheiro fácil. A metodologia aqui é pronta. Você não precisa aparecer e pode fazer de onde estiver.</p>
+
+          <div class="nicho-card">
+            <div class="nicho-head">
+              <span class="nicho-num">01</span>
+              <h4>Ganhar Dinheiro Online</h4>
+            </div>
+            <div class="nicho-note">O nicho que mais fatura hoje — e também o mais concorrido.</div>
+
+            <div class="sub-nicho">
+              <div class="sn-title">Marketing Digital</div>
+              <p>Ensinar pessoas a venderem produtos ou serviços pela internet, do zero.</p>
+              <p class="sn-ex">Ex.: iniciante que quer aprender a fazer a primeira venda online · dono de negócio físico querendo vender pelo Instagram.</p>
+            </div>
+
+            <div class="sub-nicho">
+              <div class="sn-title">Empreendedorismo</div>
+              <p>Ensinar a tirar uma ideia do papel e transformar em negócio.</p>
+              <p class="sn-ex">Ex.: CLT que quer abrir o primeiro negócio próprio · autônomo que quer profissionalizar o que já faz.</p>
+            </div>
+
+            <div class="sub-nicho">
+              <div class="sn-title">Investimentos</div>
+              <p>Ensinar como fazer o dinheiro trabalhar, do básico ao avançado.</p>
+              <p class="sn-ex">Ex.: quem quer sair da poupança · quem tem uma reserva parada.</p>
+            </div>
+
+            <div class="why-box"><strong>Por que é gigante?</strong> Porque é o único nicho onde a dor é universal: todo mundo quer ganhar mais dinheiro. E o cliente já chega convencido de que precisa de ajuda.</div>
+          </div>
+
+          <div class="nicho-card">
+            <div class="nicho-head">
+              <span class="nicho-num">02</span>
+              <h4>Relacionamento</h4>
+            </div>
+
+            <div class="sub-nicho">
+              <div class="sn-title">Conquistar Alguém</div>
+              <p>Ensinar comunicação, atitude e estratégia para criar conexão romântica.</p>
+              <p class="sn-ex">Ex.: quem trava na hora de puxar assunto · quem apanha nos apps de namoro.</p>
+            </div>
+
+            <div class="sub-nicho">
+              <div class="sn-title">Autoestima</div>
+              <p>Trabalhar a forma como a pessoa se enxerga antes de se relacionar com o outro.</p>
+              <p class="sn-ex">Ex.: quem saiu de um relacionamento abalado · quem se sabota antes de tentar se aproximar.</p>
+            </div>
+
+            <div class="why-box"><strong>Por que vende?</strong> Porque é uma dor emocional, e dor emocional dói todo santo dia.</div>
+          </div>
+
+          <div class="nicho-card">
+            <div class="nicho-head">
+              <span class="nicho-num">03</span>
+              <h4>Saúde e Fitness</h4>
+            </div>
+
+            <div class="sub-nicho">
+              <div class="sn-title">Emagrecimento</div>
+              <p>Ensinar a perder peso de forma prática, sem enrolação.</p>
+              <p class="sn-ex">Ex.: quem tentou várias dietas e não conseguiu · pós-parto que quer voltar ao peso.</p>
+            </div>
+
+            <div class="sub-nicho">
+              <div class="sn-title">Ganho de Massa</div>
+              <p>Ensinar a construir músculo com treino e alimentação certos.</p>
+              <p class="sn-ex">Ex.: iniciante em academia perdido no treino · quem treina há anos e empacou.</p>
+            </div>
+
+            <div class="why-box"><strong>Por que as pessoas compram?</strong> Porque é uma dor visual e física — a pessoa se vê no espelho todos os dias.</div>
+          </div>
+
+          <div class="nicho-card">
+            <div class="nicho-head">
+              <span class="nicho-num">04</span>
+              <h4>Desenvolvimento Pessoal</h4>
+            </div>
+
+            <div class="sub-nicho">
+              <div class="sn-title">Produtividade</div>
+              <p>Ensinar a organizar tempo e prioridades.</p>
+              <p class="sn-ex">Ex.: freelancer perdido na rotina · estudante que não consegue manter foco.</p>
+            </div>
+
+            <div class="sub-nicho">
+              <div class="sn-title">Hábitos</div>
+              <p>Ensinar a construir rotinas que se sustentam no tempo.</p>
+              <p class="sn-ex">Ex.: quem começa academia e desiste em 2 semanas · quem quer criar rotina de estudo.</p>
+            </div>
+
+            <div class="why-box"><strong>Por que vende?</strong> Porque atinge quem já está insatisfeito com o próprio desempenho.</div>
+          </div>
+        </div>
+
+        <div id="mod1-p3" class="page-block">
+          <div class="page-tag">Página 03</div>
+          <h3>Como validar se o nicho tem demanda real</h3>
+          <p class="lede">Vale a pena criar um produto para esse nicho? A resposta não vem da sua opinião — vem de um dado real.</p>
+
+          <div class="step-list">
+            <div class="step-item"><strong>Abra a Biblioteca de Anúncios do Facebook</strong><p>O acesso é gratuito e público.</p></div>
+            <div class="step-item"><strong>Pesquise pela palavra-chave do seu nicho</strong><p>No meu caso, pesquisei por "Marketing Digital", "Ganhar Dinheiro Online".</p></div>
+            <div class="step-item"><strong>Analise o que aparece</strong><p>Existem muitos anúncios ativos? Estão rodando há bastante tempo? Existem empresas diferentes anunciando o mesmo tipo de oferta?</p></div>
+          </div>
+
+          <p>Se a resposta for <strong>sim</strong> para essas três perguntas, é um ótimo sinal. Por quê? Porque ninguém fica investindo dinheiro em anúncio que não dá resultado.</p>
+
+          <div class="example-row">
+            <div class="example-card">
+              <div class="ex-label">Muitos anúncios ativos</div>
+              <p>Forte indício de demanda real no mercado.</p>
+            </div>
+            <div class="example-card">
+              <div class="ex-label">Poucos anúncios</div>
+              <p>Mercado menor ou ainda pouco explorado.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="mod1-p4" class="page-block">
+          <div class="page-tag">Página 04</div>
+          <h3>Encontrando a dor imediata mais forte</h3>
+
+          <p class="lede">Agora vamos colocar a mão na massa. Você não vai criar um produto baseado no que você acha — vai criar em cima do que as pessoas realmente estão procurando.</p>
+
+          <div class="step-list">
+            <div class="step-item"><strong>Abra o ChatGPT</strong><p>Pelo celular, PC ou navegador — não precisa de conta paga.</p></div>
+            <div class="step-item"><strong>Use o prompt de mapeamento de dores</strong><p>Cole o prompt abaixo, substituindo pelo seu nicho.</p></div>
+            <div class="step-item"><strong>Analise as respostas</strong><p>Não escolha qualquer dor da lista — filtre pelo critério certo.</p></div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="prompt-tag">Prompt para o ChatGPT</div>
+            <pre>Quais são as 30 maiores dores do nicho de [SEU NICHO]?
+Organize da dor mais urgente para a menos urgente.
+Explique rapidamente cada uma e diga quais pessoas
+pagariam para resolver esse problema imediatamente.</pre>
+          </div>
+
+          <p>Ao analisar as respostas, escolha uma dor que seja:</p>
+          <ul class="checklist">
+            <li>Uma dor forte</li>
+            <li>Uma dor urgente</li>
+            <li>Algo que as pessoas já estão ativamente procurando resolver</li>
+            <li>Algo que dá pra entregar como um passo a passo</li>
+          </ul>
+        </div>
+
+        <div id="mod1-p5" class="page-block">
+          <div class="page-tag">Página 05</div>
+          <h3>Escolhendo a dor específica e única</h3>
+          <p class="lede">As pessoas não compram um produto só porque ele é bonito — compram porque ele resolve uma dor imediata.</p>
+
+          <h4>Checklist de uma dor validada</h4>
+          <div class="checklist" style="max-width:720px;">
+            <li>É urgente?</li>
+            <li>As pessoas pagam pra resolver isso?</li>
+            <li>Existe demanda suficiente?</li>
+            <li>Pode ser resolvida com um produto digital?</li>
+            <li>Existe uma transformação clara (antes → depois)?</li>
+            <li>Existem anúncios ativos vendendo solução pra isso?</li>
+          </div>
+
+          <div class="result-panel">
+            <div class="rp-tag">Resultado do módulo 01</div>
+            <ul>
+              <li>Nicho escolhido</li>
+              <li>Nicho validado com dado real</li>
+              <li>Maiores dores do nicho mapeadas</li>
+              <li>Dor principal selecionada</li>
+              <li>Base pronta para o Módulo 02</li>
+            </ul>
+            <div class="cta-next-eyebrow">Módulo concluído · Próximo módulo</div>
+            <button class="cta-next" onclick="pta_scrollToId('mod2')">Ir para Módulo 02 →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="mod2">
+        <div class="mod-header">
+          <div class="mod-eyebrow">Pilar P — Produto · Módulo 02</div>
+          <h2>Construção do Produto</h2>
+          <p class="mod-desc">Com a dor validada, agora você transforma isso em produto de verdade: estrutura, oferta e revisão final.</p>
+        </div>
+
+        <div id="mod2-p1" class="page-block">
+          <div class="page-tag">Página 01</div>
+          <h3>O que é um produto digital de alta conversão?</h3>
+          <p class="lede">Aqui está a diferença entre um produto qualquer e um produto criado pra resolver uma dor específica.</p>
+
+          <h4>O que é um produto digital?</h4>
+          <p>É qualquer entrega que resolve um problema sem depender de estoque físico — um curso, um e-book, uma mentoria, um template.</p>
+
+          <h4>O que faz um produto vender?</h4>
+          <p>Clareza sobre o que o cliente recebe e velocidade até o resultado. Um produto vende quando a pessoa lê a oferta e pensa "isso resolve exatamente o que eu tenho agora".</p>
+
+          <div class="example-row">
+            <div class="example-card">
+              <div class="ex-label">Exemplo 01</div>
+              <p>"Curso completo de inglês" vs. "Inglês para entrevista de emprego em 21 dias".</p>
+            </div>
+            <div class="example-card">
+              <div class="ex-label">Exemplo 02</div>
+              <p>"Mentoria de marketing" vs. "Como fazer sua primeira venda no marketing digital".</p>
+            </div>
+          </div>
+
+          <ul class="checklist">
+            <li>Entendi o que é um produto digital</li>
+            <li>Entendi a diferença entre produto comum e produto que vende</li>
+            <li>Entendi por que o produto precisa resolver uma dor específica</li>
+          </ul>
+        </div>
+
+        <div id="mod2-p2" class="page-block">
+          <div class="page-tag">Página 02</div>
+          <h3>Transformando a dor em solução</h3>
+
+          <p>Agora vamos pegar a dor que você escolheu no Módulo 01 e transformar ela na promessa do seu produto.</p>
+
+          <div class="step-list">
+            <div class="step-item"><strong>Abra o ChatGPT</strong><p>Pelo celular, PC ou navegador.</p></div>
+            <div class="step-item"><strong>Cole o prompt de transformação</strong><p>Ele pega sua dor e devolve possíveis promessas de produto.</p></div>
+            <div class="step-item"><strong>Filtre e escolha a melhor solução</strong><p>Nem toda resposta da IA serve — escolha a mais clara e fácil de cumprir.</p></div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="prompt-tag">Prompt para o ChatGPT</div>
+            <pre>Minha dor específica é: [SUA DOR].
+
+Com base nessa dor, me ajude a estruturar a transformação
+de um produto digital. Quero:
+
+1. O cenário "ANTES" — como a pessoa se sente hoje.
+2. O cenário "DEPOIS" — como ela se sente quando o problema é resolvido.
+3. Uma frase curta de transformação (Antes → Depois).
+4. Três nomes de produto que comuniquem essa transformação.
+5. O resultado desejado final que a pessoa quer alcançar.
+
+Seja direto, sem clichês genéricos de marketing.</pre>
+          </div>
+
+          <ul class="checklist">
+            <li>Relembrei a dor escolhida no Módulo 01</li>
+            <li>Defini a transformação que o produto vai entregar</li>
+            <li>Usei o ChatGPT para gerar ideias iniciais</li>
+            <li>Filtrei e melhorei as respostas da IA</li>
+            <li>Escolhi a melhor solução</li>
+          </ul>
+        </div>
+
+        <div id="mod2-p3" class="page-block">
+          <div class="page-tag">Página 03</div>
+          <h3>Criando a estrutura do produto</h3>
+
+          <p>Agora vamos montar o esqueleto do seu produto — a sequência que ele precisa seguir pra funcionar como um processo.</p>
+
+          <h4>Quantidade de módulos</h4>
+          <p>Pra um produto low ticket, o ideal é entre <strong>5 e 7 módulos</strong>. O objetivo aqui não é encher de conteúdo — é resolver a dor específica o mais rápido possível.</p>
+
+          <h4>Ordem lógica</h4>
+          <p>Cada módulo precisa conectar diretamente com o próximo — como elos de uma corrente. O aluno nunca deve terminar um módulo se perguntando "e agora?".</p>
+
+          <div class="example-row">
+            <div class="example-card">
+              <div class="ex-label">Estrutura real — Método P48H</div>
+              <p>Módulo 1: Quebra de Ilusão → Módulo 2: Escolha do Caminho → Módulo 3: Estrutura de Venda → Módulo 4: Introdução ao Tráfego.</p>
+            </div>
+            <div class="example-card">
+              <div class="ex-label">Por que funciona</div>
+              <p>Cada módulo entrega uma peça que o próximo usa. Não tem "aula solta" — é uma linha de montagem.</p>
+            </div>
+          </div>
+
+          <ul class="checklist">
+            <li>Defini a quantidade de módulos</li>
+            <li>Organizei os módulos em sequência lógica</li>
+            <li>Defini o objetivo de cada módulo</li>
+            <li>Criei títulos descritivos</li>
+            <li>Eliminei o que não gera resultado prático</li>
+          </ul>
+        </div>
+
+        <div id="mod2-p4" class="page-block">
+          <div class="page-tag">Página 04</div>
+          <h3>Criando uma oferta irresistível</h3>
+
+          <p class="lede">Vamos usar IA da melhor forma possível pra criar uma oferta profissional.</p>
+
+          <div class="prompt-box">
+            <div class="prompt-tag">Prompt para o ChatGPT</div>
+            <pre>Você é um especialista em ofertas de produtos digitais.
+Vou te passar informações do meu produto e você vai
+estruturar uma oferta completa.
+
+Dor específica: [SUA DOR]
+Transformação: [SUA TRANSFORMAÇÃO]
+Nicho: [SEU NICHO]
+Formato: [ex: curso, e-book, mentoria]
+
+Me entregue:
+
+1. NOME DO PRODUTO
+2. PROMESSA PRINCIPAL
+3. SUBTÍTULO
+4. BENEFÍCIOS (5 a 7)
+5. DESCRIÇÃO
+6. CTA (3 variações)
+7. OBJEÇÕES (4 mais prováveis + respostas)
+8. GARANTIA
+9. BÔNUS (opcional)
+
+Linguagem simples. Sem clichês genéricos.</pre>
+          </div>
+
+          <ul class="checklist">
+            <li>Defini a transformação principal</li>
+            <li>Estruturei uma oferta de alto valor</li>
+            <li>Criei um prompt profissional</li>
+            <li>Gerei nome, promessa, benefícios</li>
+            <li>Revisei e adaptei ao meu nicho</li>
+          </ul>
+        </div>
+
+        <div id="mod2-p5" class="page-block">
+          <div class="page-tag">Página 05</div>
+          <h3>Checklist final — produto aprovado</h3>
+
+          <h4>Etapa 1 — Revisão geral</h4>
+          <ul class="checklist">
+            <li>Nome profissional</li>
+            <li>Dor bem definida</li>
+            <li>Transformação clara</li>
+            <li>Estrutura organizada</li>
+            <li>Conteúdo objetivo e prático</li>
+            <li>Linguagem simples</li>
+            <li>Alto valor percebido</li>
+          </ul>
+
+          <div class="quiz" data-quiz="q-mod2">
+            <div class="quiz-q">Como está a revisão geral do seu produto?</div>
+            <div class="quiz-options">
+              <button class="quiz-opt" data-answer="a">Sim, está tudo certo.</button>
+              <button class="quiz-opt" data-answer="b">Ainda estou decidindo alguns pontos.</button>
+              <button class="quiz-opt" data-answer="c">Preciso de mais uma revisada.</button>
+            </div>
+            <div class="quiz-answer" data-for="a">Ótimo. Segue pra Etapa 2.</div>
+            <div class="quiz-answer" data-for="b">Volte no checklist acima e resolva item por item. Um produto meio pronto gera oferta fraca.</div>
+            <div class="quiz-answer" data-for="c">Dá essa última passada com calma. Depois volta e segue pra Etapa 2.</div>
+          </div>
+
+          <h4>Etapa 2 — Revisão da oferta</h4>
+          <ul class="checklist">
+            <li>O problema ficou claro?</li>
+            <li>A solução ficou clara?</li>
+            <li>O benefício principal ficou evidente?</li>
+            <li>O cliente entende o que vai receber?</li>
+            <li>O valor percebido está alto?</li>
+          </ul>
+
+          <div class="result-panel">
+            <div class="rp-tag">Etapa 3 — Produto aprovado</div>
+            <p style="margin-bottom:14px;">Se todas as etapas acima foram concluídas, seu produto está oficialmente pronto.</p>
+            <ul>
+              <li>Produto criado</li>
+              <li>Estrutura pronta</li>
+              <li>Oferta pronta</li>
+              <li>Produto revisado</li>
+              <li>Base pronta para o Módulo 03</li>
+            </ul>
+            <div class="cta-next-eyebrow">Módulo concluído · Próximo módulo</div>
+            <button class="cta-next" onclick="pta_scrollToId('mod3')">Ir para Módulo 03 →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="mod3">
+        <div class="mod-header">
+          <div class="mod-eyebrow">Pilar T — Tráfego · Módulo 03</div>
+          <h2>Fundamentos do Tráfego</h2>
+          <p class="mod-desc">Com o produto pronto, chegou a hora de levar gente até ele. Antes de gastar um real em anúncio, você precisa entender como esse mecanismo funciona.</p>
+        </div>
+
+        <div id="mod3-p1" class="page-block">
+          <div class="page-tag">Página 01</div>
+          <h3>O que é tráfego?</h3>
+          <p class="lede">Pode estar se perguntando: "eu não entendo nada de tráfego, isso não vai virar um bicho de sete cabeças?" Calma. É mais simples do que parece.</p>
+
+          <h4>O que significa tráfego no digital</h4>
+          <p>Tráfego é colocar pessoas na frente de uma oferta. Pessoa vê anúncio, chega numa página, encontra a oferta, e decide comprar ou não.</p>
+
+          <div class="flow">
+            <span class="step">Pessoa</span><span class="arrow">→</span>
+            <span class="step">Anúncio</span><span class="arrow">→</span>
+            <span class="step">Página</span><span class="arrow">→</span>
+            <span class="step">Oferta</span><span class="arrow">→</span>
+            <span class="step">Compra</span>
+          </div>
+
+          <p><strong>Tráfego não é venda.</strong> Tráfego é o fluxo de pessoas que você consegue levar até um lugar. O que acontece depois é aquisição.</p>
+
+          <h4>Tráfego orgânico × tráfego pago</h4>
+          <div class="example-row">
+            <div class="example-card">
+              <div class="ex-label">Tráfego pago</div>
+              <p>Você paga pra uma plataforma distribuir sua mensagem. Ex.: anúncios no Meta Ads, Google Ads.</p>
+            </div>
+            <div class="example-card">
+              <div class="ex-label">Tráfego orgânico</div>
+              <p>Você não paga — consegue através de conteúdo, SEO, redes sociais. Mais lento, mas grátis.</p>
+            </div>
+          </div>
+
+          <ul class="checklist">
+            <li>Entendi o conceito de tráfego</li>
+            <li>Entendi a diferença entre tráfego pago e orgânico</li>
+            <li>Pronto para o próximo passo</li>
+          </ul>
+        </div>
+
+        <div id="mod3-p2" class="page-block">
+          <div class="page-tag">Página 02</div>
+          <h3>Como funciona tráfego na prática</h3>
+          <p class="lede">Vamos sair da teoria e botar na prática de verdade.</p>
+
+          <div class="stat-strip">
+            <div class="stat">
+              <div class="num">10K</div>
+              <div class="lbl">impressões</div>
+            </div>
+            <div class="stat">
+              <div class="num">500</div>
+              <div class="lbl">cliques</div>
+            </div>
+            <div class="stat">
+              <div class="num">50</div>
+              <div class="lbl">conversões</div>
+            </div>
+            <div class="stat">
+              <div class="num">12</div>
+              <div class="lbl">vendas</div>
+            </div>
+          </div>
+
+          <p>Essa é a realidade de um fluxo bem estruturado. Cada etapa depende da anterior.</p>
+
+          <ul class="checklist">
+            <li>Entendi como tráfego funciona na prática</li>
+            <li>Entendi as taxas de conversão reais</li>
+            <li>Pronto para dominar tráfego pago</li>
+          </ul>
+        </div>
+
+        <div id="mod3-p3" class="page-block">
+          <div class="page-tag">Página 03</div>
+          <h3>Tráfego pago: por onde começar</h3>
+
+          <p>Tráfego pago é o mais rápido. Você investe dinheiro agora e consegue resultado agora. Para iniciantes, as principais plataformas são:</p>
+
+          <div class="example-row">
+            <div class="example-card">
+              <div class="ex-label">Meta Ads</div>
+              <p>Facebook e Instagram. Melhor para e-commerce, cursos, ofertas. Ótimo custo-benefício pra iniciantes.</p>
+            </div>
+            <div class="example-card">
+              <div class="ex-label">Google Ads</div>
+              <p>Busca e Display. Bom para quem já tem certeza que as pessoas procuram por essa solução.</p>
+            </div>
+          </div>
+
+          <p class="note-small">Para começar, recomendo Meta Ads. É mais fácil de aprender, mais barato e você consegue validar uma oferta rapidinho.</p>
+
+          <ul class="checklist">
+            <li>Entendi as principais plataformas de tráfego</li>
+            <li>Escolhi por onde começar</li>
+            <li>Entendi vantagens de cada uma</li>
+          </ul>
+        </div>
+
+        <div id="mod3-p4" class="page-block">
+          <div class="page-tag">Página 04</div>
+          <h3>Escolhendo a plataforma certa</h3>
+
+          <h4>Meta Ads (Facebook + Instagram)</h4>
+          <p>Ideal pra: Cursos, e-books, ofertas digitais, consultoria, coaching.</p>
+          <p>Por quê: Ótimo direcionamento por interesses, comportamento, idade. Público engajado.</p>
+
+          <h4>Google Ads</h4>
+          <p>Ideal pra: Produtos/serviços com demanda de busca alta.</p>
+          <p>Por quê: Você coloca anúncios na frente de quem já está procurando por solução parecida.</p>
+
+          <div class="context-box">
+            <div class="cb-label">💡 Contexto importante</div>
+            <p>Começar com Meta Ads te dá resultado mais rápido. Google Ads exige que você já saiba que seu público procura ativamente por sua solução. Meta você consegue validar uma oferta em dias.</p>
+          </div>
+
+          <ul class="checklist">
+            <li>Entendi quando usar Meta Ads</li>
+            <li>Entendi quando usar Google Ads</li>
+            <li>Escolhi a plataforma certa pro meu nicho</li>
+          </ul>
+        </div>
+
+        <div id="mod3-p5" class="page-block">
+          <div class="page-tag">Página 05</div>
+          <h3>Checklist final do módulo 03</h3>
+
+          <ul class="checklist">
+            <li>Entendi o que é tráfego</li>
+            <li>Entendi a diferença entre tráfego pago e orgânico</li>
+            <li>Entendi como tráfego funciona na prática</li>
+            <li>Conheço as principais plataformas</li>
+            <li>Escolhi minha plataforma de entrada</li>
+            <li>Entendi os números reais de conversão</li>
+          </ul>
+
+          <div class="result-panel">
+            <div class="rp-tag">Resultado do módulo 03</div>
+            <ul>
+              <li>Conceito de tráfego entendido</li>
+              <li>Plataforma escolhida</li>
+              <li>Base pronta para o Módulo 04</li>
+            </ul>
+            <div class="cta-next-eyebrow">Módulo concluído · Próximo módulo</div>
+            <button class="cta-next" onclick="pta_scrollToId('mod4')">Ir para Módulo 04 →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="mod4">
+        <div class="mod-header">
+          <div class="mod-eyebrow">Pilar T — Tráfego · Módulo 04</div>
+          <h2>Público e Segmentação</h2>
+          <p class="mod-desc">Sair de "quero anunciar meu produto" para "sei exatamente quem quero alcançar e por quê". Aqui você constrói a hipótese de público que vai guiar sua primeira campanha.</p>
+        </div>
+
+        <div id="mod4-p1" class="page-block">
+          <div class="page-tag">Página 01</div>
+          <h3>Quem é o comprador?</h3>
+          <p class="lede">Antes de configurar qualquer campanha, você precisa responder uma pergunta simples: pra quem, exatamente, você está vendendo?</p>
+
+          <h4>Identificar o perfil do cliente ideal</h4>
+          <p>O cliente ideal não é "todo mundo que tem esse problema" — é a fatia de pessoas que sente a dor com mais intensidade, tem urgência pra resolver e tem como pagar pela solução. Pense em idade aproximada, momento de vida, nível de consciência sobre o problema e o que essa pessoa já tentou antes sem sucesso.</p>
+
+          <div class="example-row">
+            <div class="example-card">
+              <div class="ex-label">Perfil vago</div>
+              <p>"Pessoas que querem ganhar dinheiro online." Amplo demais — não direciona nada.</p>
+            </div>
+            <div class="example-card">
+              <div class="ex-label">Perfil específico</div>
+              <p>"CLT de 25 a 35 anos, insatisfeito com o salário, já tentou renda extra e desistiu por falta de direção." Dá pra escrever um anúncio pra essa pessoa.</p>
+            </div>
+          </div>
+
+          <h4>Entender o problema, desejo e momento de compra</h4>
+          <p>Se você preferiu trabalhar com um funil de conversa (direct), a dor entra na hora da conversão — no meio do bate-papo. Se preferiu uma Landing Page de alta conversão, a dor já entra pronta, escrita na própria página. De qualquer forma, use a dor que você já escolheu lá na Página 05 do Módulo 01 — não invente uma nova agora.</p>
+
+          <h4>Separar curioso de potencial comprador</h4>
+          <p>Nem todo clique é um comprador em potencial. Curioso é quem clica, lê por cima e some. Potencial comprador é quem já reconhece o problema e está ativamente buscando solução. Você filtra isso em três lugares:</p>
+
+          <div class="example-row">
+            <div class="example-card">
+              <div class="ex-label">No criativo</div>
+              <p>Fale diretamente com a dor específica — quem não tem esse problema simplesmente ignora o anúncio.</p>
+            </div>
+            <div class="example-card">
+              <div class="ex-label">Na LP e no Direct</div>
+              <p>Reforce a dor logo nas primeiras linhas. Quem continua lendo é quem se identificou de verdade.</p>
+            </div>
+          </div>
+
+          <ul class="checklist">
+            <li>Identifiquei o perfil do cliente ideal</li>
+            <li>Entendi o problema, desejo e momento de compra</li>
+            <li>Sei separar curioso de potencial comprador</li>
+          </ul>
+        </div>
+
+        <div id="mod4-p2" class="page-block">
+          <div class="page-tag">Página 02</div>
+          <h3>Encontrando o público certo</h3>
+          <p class="lede">Agora que já sabemos como identificar um perfil de cliente ideal, e já sabemos onde destravar o problema, o desejo e o momento de compra, vamos encontrar o melhor tipo de cliente. Vamos de fato colocar a mão na massa, por que não existe dinheiro fácil!</p>
+
+          <h4>Pesquisar onde essas pessoas estão</h4>
+          <p>Pergunte: onde essa pessoa passa tempo online? Grupos de Facebook, perfis que segue no Instagram, vídeos que assiste no YouTube, buscas que faz no Google. Use a Biblioteca de Anúncios (a mesma do Módulo 01) pra ver quem já anuncia pra esse público — isso mostra onde a concorrência está apostando.</p>
+
+          <h4>Identificar interesses e comportamentos</h4>
+          <p>Interesses são o que a pessoa segue e consome (páginas, perfis, temas). Comportamento é o que ela faz de fato — comprou curso online antes? Segue páginas de finanças? Interage com anúncios de concorrentes? Quanto mais específico o cruzamento de interesse + comportamento, mais qualificado fica o público.</p>
+
+          <div class="example-row">
+            <div class="example-card">
+              <div class="ex-label">Exemplo 01</div>
+              <p>Nicho de emagrecimento: interesse em "dietas low carb" + comportamento de quem segue páginas de nutricionistas.</p>
+            </div>
+            <div class="example-card">
+              <div class="ex-label">Exemplo 02</div>
+              <p>Nicho de marketing digital: interesse em "empreendedorismo" + comportamento de quem já interagiu com anúncios de infoprodutos.</p>
+            </div>
+          </div>
+
+          <h4>Usar ferramentas de pesquisa + ChatGPT para mapear o público</h4>
+          <div class="prompt-box">
+            <div class="prompt-tag">Prompt para o ChatGPT</div>
+            <pre>Meu nicho é [SEU NICHO] e minha dor específica é [SUA DOR].
+
+Me ajude a mapear o público ideal para anunciar:
+
+1. Faixa etária mais provável.
+2. Momento de vida dessa pessoa.
+3. Interesses que ela provavelmente segue.
+4. Comportamentos de compra prováveis.
+5. Onde ela passa mais tempo online.
+6. 3 exemplos de "dores em uma frase" que ela usaria pra descrever o problema.
+
+Seja específico, nada de generalidades.</pre>
+          </div>
+
+          <ul class="checklist">
+            <li>Pesquisei onde meu público está</li>
+            <li>Identifiquei interesses e comportamentos</li>
+            <li>Usei o ChatGPT para mapear o perfil</li>
+          </ul>
+        </div>
+
+        <div id="mod4-p3" class="page-block">
+          <div class="page-tag">Página 03</div>
+          <h3>Público qualificado</h3>
+
+          <h4>Diferenciar público amplo × público qualificado</h4>
+          <p>Público amplo é todo mundo que, em tese, poderia comprar. Público qualificado é quem já demonstra sinais reais de que precisa da solução agora. Anunciar pro público amplo custa mais caro e converte menos — anunciar pro público qualificado é o que faz o orçamento pequeno funcionar.</p>
+
+          <div class="example-row">
+            <div class="example-card">
+              <div class="ex-label">Público amplo</div>
+              <p>"Mulheres de 18 a 45 anos interessadas em saúde." Milhões de pessoas, poucas com dor urgente.</p>
+            </div>
+            <div class="example-card">
+              <div class="ex-label">Público qualificado</div>
+              <p>"Mulheres pós-parto que já buscaram 'como voltar ao peso depois da gravidez'." Muito menor, muito mais quente.</p>
+            </div>
+          </div>
+
+          <h4>Identificar sinais de intenção</h4>
+          <p>Sinais de intenção são ações que mostram que a pessoa já está perto da decisão de compra: pesquisou termos relacionados à solução, seguiu páginas de concorrentes, comentou pedindo indicação, parou pra assistir vídeos sobre o tema até o fim.</p>
+
+          <div class="example-row">
+            <div class="example-card">
+              <div class="ex-label">Exemplo 01</div>
+              <p>Alguém que comenta "eu preciso disso" em um post de concorrente é um sinal de intenção forte.</p>
+            </div>
+            <div class="example-card">
+              <div class="ex-label">Exemplo 02</div>
+              <p>Alguém que assiste um Reels sobre emagrecimento até o final, sem pular, mostra interesse real no tema.</p>
+            </div>
+          </div>
+
+          <h4>Descobrir quem realmente tem a dor que o produto resolve</h4>
+          <p>Cruze tudo: quem tem o perfil demográfico certo, mostra os interesses certos e ainda dá sinais de intenção — essa é a interseção que forma seu público qualificado.</p>
+
+          <h4>Criar uma hipótese inicial de público</h4>
+          <p>Você não vai acertar de primeira, e tudo bem. O objetivo aqui é escrever uma hipótese clara o suficiente pra testar: "Meu público provável é [perfil], interessado em [interesses], com comportamento de [comportamento], sentindo a dor de [dor]." Essa frase vira a base da sua primeira segmentação de campanha.</p>
+
+          <ul class="checklist">
+            <li>Sei diferenciar público amplo de público qualificado</li>
+            <li>Identifico sinais de intenção de compra</li>
+            <li>Sei descobrir quem realmente tem a dor</li>
+            <li>Criei minha hipótese inicial de público</li>
+          </ul>
+        </div>
+
+        <div id="mod4-p4" class="page-block">
+          <div class="page-tag">Página 04</div>
+          <h3>Checklist final do público</h3>
+
+          <div class="context-box">
+            <div class="cb-label">💡 Atenção</div>
+            <p>Segmentação não é descobrir magicamente o comprador perfeito. É criar uma hipótese de público bem embasada — e deixar os dados reais da campanha corrigirem essa hipótese depois.</p>
+          </div>
+
+          <ul class="checklist">
+            <li>Já sabemos diferenciar quem é meu comprador</li>
+            <li>Já sabemos qual problema o cliente possui</li>
+            <li>Já sabemos o que o cliente procura</li>
+            <li>Já sabemos aonde encontrá-los</li>
+            <li>Criamos na prática uma hipótese de público</li>
+            <li>Nossa segmentação está pronta para teste</li>
+          </ul>
+
+          <div class="flow">
+            <span class="step">Cliente ideal</span><span class="arrow">→</span>
+            <span class="step">Público</span><span class="arrow">→</span>
+            <span class="step">Intenção</span><span class="arrow">→</span>
+            <span class="step">Hipótese</span><span class="arrow">→</span>
+            <span class="step">Segmentação</span>
+          </div>
+
+          <div class="result-panel">
+            <div class="rp-tag">Resultado do módulo 04</div>
+            <ul>
+              <li>Perfil de cliente ideal definido</li>
+              <li>Público pesquisado e mapeado</li>
+              <li>Público qualificado identificado</li>
+              <li>Hipótese de segmentação pronta para teste</li>
+              <li>Base pronta para o Módulo 05</li>
+            </ul>
+            <div class="cta-next-eyebrow">Módulo concluído · Próximo módulo</div>
+            <button class="cta-next" onclick="pta_scrollToId('mod5')">Ir para Módulo 05 →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="mod5">
+        <div class="mod-header">
+          <div class="mod-eyebrow">Pilar T — Tráfego · Módulo 05</div>
+          <h2>Criativos</h2>
+          <p class="mod-desc">Vamos desenvolver uma das peças mais importantes do funil. Objetivo: ensinar a criar anúncios capazes de chamar atenção, comunicar a oferta e gerar o clique para a próxima etapa.</p>
+        </div>
+
+        <div id="mod5-p1" class="page-block">
+          <div class="page-tag">Página 01</div>
+          <h3>O que é um criativo?</h3>
+          <p class="lede">Criativo é a peça — imagem, vídeo ou carrossel — que a pessoa vê primeiro, antes de qualquer outra coisa do seu funil. É o que decide se ela para o scroll ou continua rolando o feed.</p>
+
+          <h4>Papel do criativo dentro do tráfego</h4>
+          <p>Um bom criativo não precisa ser bonito — precisa ser relevante. Ele se comporta como um filtro: quem se identifica com a mensagem, para; quem não se identifica, segue o scroll. Isso já economiza o seu orçamento, porque só quem realmente pode ser cliente clica.</p>
+
+          <h4>Atenção → interesse → clique</h4>
+          <p>Todo criativo de alta conversão segue essa lógica, nessa ordem. Primeiro ele precisa <strong>parar o scroll</strong> (atenção). Depois precisa fazer a pessoa pensar "isso é sobre mim" (interesse). Só então ela clica.</p>
+
+          <div class="flow">
+            <span class="step">Atenção</span><span class="arrow">→</span>
+            <span class="step">Interesse</span><span class="arrow">→</span>
+            <span class="step">Clique</span>
+          </div>
+
+          <h4>Criativo × oferta × público</h4>
+          <p>Os três precisam estar alinhados. O criativo puxa a atenção de quem tem o perfil certo; a oferta entrega exatamente o que o criativo prometeu; o público é pra quem esse criativo foi pensado. Quando um dos três está desalinhado, a campanha gasta dinheiro sem gerar venda.</p>
+
+          <ul class="checklist">
+            <li>Entendi o que é um criativo</li>
+            <li>Entendi o papel do criativo dentro do tráfego</li>
+            <li>Entendi a lógica atenção → interesse → clique</li>
+          </ul>
+        </div>
+
+        <div id="mod5-p2" class="page-block">
+          <div class="page-tag">Página 02</div>
+          <h3>Estrutura de um criativo</h3>
+
+          <p>Todo criativo de alta conversão segue os mesmos seis elementos, nessa ordem:</p>
+
+          <div class="step-list">
+            <div class="step-item"><strong>Gancho</strong><p>A primeira frase ou imagem que prende a atenção nos primeiros segundos.</p></div>
+            <div class="step-item"><strong>Problema/dor</strong><p>Nomeia a dor que o público sente, de forma que ele se reconheça imediatamente.</p></div>
+            <div class="step-item"><strong>Solução</strong><p>Apresenta seu produto como a resposta direta pra essa dor.</p></div>
+            <div class="step-item"><strong>Benefício/transformação</strong><p>Mostra o resultado prático — o "depois" que a pessoa quer alcançar.</p></div>
+            <div class="step-item"><strong>Oferta</strong><p>Deixa claro o que a pessoa recebe e por que agora é o momento certo.</p></div>
+            <div class="step-item"><strong>CTA</strong><p>Fecha com uma chamada clara: o que a pessoa deve fazer a seguir.</p></div>
+          </div>
+
+          <div class="note-small">Como organizar esses elementos: nem todo criativo precisa dos seis blocos escritos de forma explícita — mas todo criativo bom carrega essa lógica por trás, mesmo que comunicada em poucas palavras ou em uma imagem só.</div>
+
+          <ul class="checklist">
+            <li>Entendi os 6 elementos de um criativo</li>
+            <li>Entendi como organizá-los</li>
+            <li>Pronto pra criar com IA</li>
+          </ul>
+        </div>
+
+        <div id="mod5-p3" class="page-block">
+          <div class="page-tag">Página 03</div>
+          <h3>Criando o criativo com IA</h3>
+          <p class="lede">Criativos de imagem tendem a ter performance melhor para quem está começando — são mais simples de produzir e mais fáceis de testar em várias versões.</p>
+
+          <div class="prompt-box">
+            <div class="prompt-tag">Prompt para o ChatGPT</div>
+            <pre>Crie um criativo para [SUA OFERTA] direcionado para [SEU PÚBLICO].
+
+A dor específica é: [SUA DOR]
+A transformação prometida é: [SUA TRANSFORMAÇÃO]
+
+Me entregue:
+
+1. GANCHO — 3 variações de frase de abertura que param o scroll.
+2. PROBLEMA/DOR — como nomear a dor em 1-2 frases.
+3. SOLUÇÃO — como apresentar meu produto como resposta direta.
+4. BENEFÍCIO — a transformação principal, em linguagem simples.
+5. OFERTA — como comunicar o que a pessoa recebe.
+6. CTA — 3 variações de chamada para ação.
+
+Linguagem direta, como se fosse para vender de verdade,
+sem clichês genéricos. Adapte o tom para o público descrito.</pre>
+          </div>
+
+          <p>Depois de gerar o texto, use o próprio ChatGPT ou uma ferramenta de imagem para transformar isso em um roteiro visual: qual frase entra na imagem, qual fica na legenda, e qual é o elemento visual (foto, ícone, gráfico) que reforça a mensagem.</p>
+
+          <ul class="checklist">
+            <li>Usei o ChatGPT para gerar o texto do criativo</li>
+            <li>Criei hooks, copies e variações</li>
+            <li>Adaptei a mensagem ao público definido no Módulo 04</li>
+            <li>Transformei a ideia em roteiro visual</li>
+          </ul>
+        </div>
+
+        <div id="mod5-p4" class="page-block">
+          <div class="page-tag">Página 04</div>
+          <h3>Criativo na prática</h3>
+
+          <div class="step-list">
+            <div class="step-item"><strong>Escolher formato</strong><p>Imagem única, carrossel ou vídeo curto — comece pelo mais simples de produzir.</p></div>
+            <div class="step-item"><strong>Montar o anúncio</strong><p>Use o roteiro visual da página anterior como base.</p></div>
+            <div class="step-item"><strong>Aplicar copy + visual</strong><p>Uma variação apenas de texto (copy) e uma variação apenas de imagem, pra saber depois o que realmente funcionou.</p></div>
+            <div class="step-item"><strong>Inserir oferta</strong><p>Deixe claro o que a pessoa recebe.</p></div>
+            <div class="step-item"><strong>Inserir CTA</strong><p>Um chamado direto e específico.</p></div>
+            <div class="step-item"><strong>Criar versões diferentes para teste</strong><p>2 a 3 variações do mesmo criativo — nunca coloque todas as fichas em uma única peça.</p></div>
+            <div class="step-item"><strong>Revisar antes de publicar</strong><p>Leia como se fosse a primeira vez vendo. Faz sentido? Chama atenção? Está claro?</p></div>
+          </div>
+
+          <div class="quiz" data-quiz="q-mod5">
+            <div class="quiz-q">Seus criativos precisam de mais uma revisada antes de publicar?</div>
+            <div class="quiz-options">
+              <button class="quiz-opt" data-answer="a">Não, já revisei e está pronto.</button>
+              <button class="quiz-opt" data-answer="b">Sim, quero revisar de novo.</button>
+            </div>
+            <div class="quiz-answer" data-for="a">Ótimo — pode seguir direto pra Página 05, o checklist final do módulo.</div>
+            <div class="quiz-answer" data-for="b">Sem problema. Volte no passo a passo acima, ajuste gancho, dor, solução, benefício, oferta e CTA — e peça pro ChatGPT revisar cada bloco separadamente antes de publicar.</div>
+          </div>
+
+          <ul class="checklist">
+            <li>Escolhi o formato do criativo</li>
+            <li>Montei o anúncio com copy + visual</li>
+            <li>Inseri oferta e CTA</li>
+            <li>Criei variações para teste</li>
+            <li>Revisei antes de publicar</li>
+          </ul>
+        </div>
+
+        <div id="mod5-p5" class="page-block">
+          <div class="page-tag">Página 05</div>
+          <h3>Checklist final — criativo pronto</h3>
+
+          <ul class="checklist">
+            <li>Sei o que é um criativo e seu papel no tráfego</li>
+            <li>Entendo a lógica atenção → interesse → clique</li>
+            <li>Estruturei gancho, dor, solução, benefício, oferta e CTA</li>
+            <li>Usei o ChatGPT para acelerar a criação</li>
+            <li>Criei ao menos 2-3 variações para teste</li>
+            <li>Revisei tudo antes de publicar</li>
+          </ul>
+
+          <div class="result-panel">
+            <div class="rp-tag">Resultado do módulo 05</div>
+            <ul>
+              <li>Estrutura de criativo dominada</li>
+              <li>Criativos criados com IA</li>
+              <li>Variações prontas para teste</li>
+              <li>Base pronta para o Módulo 06</li>
+            </ul>
+            <div class="cta-next-eyebrow">Módulo concluído · Próximo módulo</div>
+            <button class="cta-next" onclick="pta_scrollToId('mod6')">Ir para Módulo 06 — Aquisição →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="mod6">
+        <div class="mod-header">
+          <div class="mod-eyebrow">Pilar A — Aquisição · Módulo 06</div>
+          <h2>Aquisição</h2>
+          <p class="mod-desc">Agora você entende como trazer gente. Hora de converter esse tráfego em clientes de verdade.</p>
+        </div>
+
+        <div id="mod6-p1" class="page-block">
+          <div class="page-tag">Página 01</div>
+          <h3>O que é aquisição?</h3>
+          <p class="lede">Aquisição é transformar tráfego em compradores. Simples assim.</p>
+
+          <p>Você já tem gente chegando (tráfego). Agora precisa converter essa gente em cliente. É aí que aquisição entra.</p>
+
+          <div class="stat-strip">
+            <div class="stat">
+              <div class="num">1000</div>
+              <div class="lbl">tráfego</div>
+            </div>
+            <div class="stat">
+              <div class="num">50</div>
+              <div class="lbl">cliques</div>
+            </div>
+            <div class="stat">
+              <div class="num">12</div>
+              <div class="lbl">vendas</div>
+            </div>
+          </div>
+
+          <p>Aquisição é fazer com que as 12 vendas aconteçam de forma consistente. Não é mágica — é estrutura.</p>
+
+          <ul class="checklist">
+            <li>Entendi o que é aquisição</li>
+            <li>Entendi que aquisição não é tráfego</li>
+            <li>Pronto pro próximo passo</li>
+          </ul>
+        </div>
+
+        <div id="mod6-p2" class="page-block">
+          <div class="page-tag">Página 02</div>
+          <h3>Estrutura de aquisição</h3>
+
+          <p>Uma estrutura de aquisição bem feita tem 4 pilares:</p>
+
+          <div class="example-row">
+            <div class="example-card">
+              <div class="ex-label">01 · Landing Page</div>
+              <p>A página que recebe o tráfego e apresenta a oferta.</p>
+            </div>
+            <div class="example-card">
+              <div class="ex-label">02 · Copy/Mensagem</div>
+              <p>O texto que convence o visitante a comprar.</p>
+            </div>
+            <div class="example-card">
+              <div class="ex-label">03 · Checkout</div>
+              <p>O sistema que processa o pagamento.</p>
+            </div>
+            <div class="example-card">
+              <div class="ex-label">04 · Garantia</div>
+              <p>O que reduz o risco percebido do cliente.</p>
+            </div>
+          </div>
+
+          <ul class="checklist">
+            <li>Entendi os 4 pilares de aquisição</li>
+            <li>Entendi que cada pilar importa</li>
+            <li>Pronto pra criar minha estrutura</li>
+          </ul>
+        </div>
+
+        <div id="mod6-p3" class="page-block">
+          <div class="page-tag">Página 03</div>
+          <h3>Landing Page do zero</h3>
+
+          <p class="lede">Não precisa ser designer. Uma landing page de resultado tem apenas 5 blocos essenciais:</p>
+
+          <div class="step-list">
+            <div class="step-item"><strong>01 · Headline</strong><p>Uma frase que resume a transformação que você promete. Quanto mais clara, melhor.</p></div>
+            <div class="step-item"><strong>02 · Subheadline</strong><p>Uma frase que completa a primeira e reduz uma objeção óbvia (falta de tempo, falta de dinheiro, etc).</p></div>
+            <div class="step-item"><strong>03 · Benefícios</strong><p>5 a 7 bullets que resumem o que o cliente vai receber e quais problemas vão sumir.</p></div>
+            <div class="step-item"><strong>04 · CTA</strong><p>Um botão claro que leva pro checkout. "Comprar Agora" ou "Começar Agora".</p></div>
+          </div>
+
+          <div class="context-box">
+            <div class="cb-label">💡 Contexto importante</div>
+            <p>Você não precisa de uma página linda. Precisa de uma página que converte. Simplicidade converte. Complexidade confunde.</p>
+          </div>
+
+          <ul class="checklist">
+            <li>Entendi os blocos essenciais</li>
+            <li>Entendi que simplicidade é melhor</li>
+            <li>Pronto pra criar minha LP</li>
+          </ul>
+        </div>
+
+        <div id="mod6-p4" class="page-block">
+          <div class="page-tag">Página 04</div>
+          <h3>Prompt para criar Landing Page com IA</h3>
+
+          <div class="prompt-box">
+            <div class="prompt-tag">Prompt para o ChatGPT</div>
+            <pre>Você é um expert em landing pages de alta conversão.
+Vou te passar informações do meu produto e você vai
+estruturar uma landing page completa.
+
+Promessa: [SUA PROMESSA PRINCIPAL]
+Público alvo: [QUEM É O CLIENTE]
+Dor do cliente: [QUAL É A DOR]
+Benefício principal: [O QUE O CLIENTE RECEBE]
+Preço: [R$ X]
+
+Me entregue:
+
+1. HEADLINE — Uma frase que resume a transformação
+2. SUBHEADLINE — Frase que reduz objeção
+3. BENEFÍCIOS — 5 a 7 bullets focados em resultado
+4. CALL TO ACTION — 3 variações de botão
+5. FAQ — 3 perguntas comuns + respostas
+6. GARANTIA — Uma garantia que reduza risco
+
+Linguagem clara. Frases curtas. Foco em resultado, não em características.</pre>
+          </div>
+
+          <ul class="checklist">
+            <li>Criei a estrutura da minha LP</li>
+            <li>Defini todos os blocos</li>
+            <li>Revisei a LP completa</li>
+          </ul>
+        </div>
+
+        <div id="mod6-p5" class="page-block">
+          <div class="page-tag">Página 05</div>
+          <h3>Revisão da Landing Page</h3>
+
+          <h4>Checklist de revisão</h4>
+          <ul class="checklist">
+            <li>Headline é claro e promete resultado?</li>
+            <li>Subheadline reduz uma objeção real?</li>
+            <li>Benefícios são focados em resultado?</li>
+            <li>CTA é claro e em destaque?</li>
+            <li>FAQ responde objeções mais comuns?</li>
+            <li>Garantia reduz risco?</li>
+          </ul>
+
+          <h4>Última etapa: teste a leitura</h4>
+          <p>Leia sua LP do início ao fim como se fosse um visitante aleatório. Você entenderia em 10 segundos qual é o benefício? Você compraria? Se a resposta for não, revise até sim.</p>
+
+          <div class="result-panel">
+            <div class="rp-tag">Resultado do módulo 06</div>
+            <ul>
+              <li>Estrutura de aquisição entendida</li>
+              <li>Landing Page criada</li>
+              <li>Copy revisado</li>
+              <li>Pronto pro lançamento</li>
+            </ul>
+            <div class="cta-next-eyebrow">Módulo concluído · Próximo módulo</div>
+            <button class="cta-next" onclick="pta_scrollToId('mod7')">Ir para Módulo 07 — Campanhas →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="mod7">
+        <div class="mod-header">
+          <div class="mod-eyebrow">Pilar A — Aquisição · Módulo 07</div>
+          <h2>Campanhas + Métricas</h2>
+          <p class="mod-desc">Antes de começarmos, parabéns do fundo do coração por ter chegado até aqui — a maioria das pessoas nem pensa no futuro, e você está construindo o seu. Objetivo deste módulo: pegar toda a estrutura construída até agora e colocar no mercado, gerando dados reais para testar e validar.</p>
+        </div>
+
+        <div id="mod7-p1" class="page-block">
+          <div class="page-tag">Página 01</div>
+          <h3>Criando a campanha do zero</h3>
+          <p class="lede">Vamos sair da teoria e montar a campanha de verdade, peça por peça.</p>
+
+          <h4>Estrutura da campanha</h4>
+          <p>Toda campanha de tráfego pago é organizada em três níveis: a campanha (o objetivo geral), o conjunto de anúncios (onde entram público, orçamento e posicionamento) e o anúncio (o criativo que você produziu no Módulo 05).</p>
+
+          <h4>Objetivo</h4>
+          <p>O objetivo da campanha depende do que você está vendendo e de como é o seu funil. Pra quem está começando e quer vender uma oferta direta, o objetivo de conversão (vendas ou mensagens, dependendo do seu funil) costuma ser o mais indicado.</p>
+
+          <h4>Configuração</h4>
+          <p>Aqui você define, dentro da plataforma escolhida no Módulo 03: nome da campanha, objetivo, conjunto de anúncios e onde o tráfego vai cair (sua Landing Page ou seu Direct).</p>
+
+          <h4>Público</h4>
+          <p>Use a hipótese de público que você construiu no Módulo 04 — perfil, interesses e comportamentos. É ela que entra na configuração de segmentação da plataforma.</p>
+
+          <h4>Orçamento</h4>
+          <p>Não existe valor mágico, mas como referência pra quem está validando uma oferta pela primeira vez: um orçamento diário entre <strong>R$ 20 e R$ 50</strong> já é suficiente para gerar dado. Investir muito acima disso sem ainda ter validado a oferta é arriscado; investir muito abaixo (R$ 5 a R$ 10) não gera volume suficiente pra você tirar conclusão nenhuma.</p>
+
+          <h4>Posicionamentos</h4>
+          <p>É onde o anúncio aparece — feed, stories, reels, etc. Pra quem está começando, deixar a plataforma otimizar automaticamente os posicionamentos costuma performar melhor do que escolher manualmente.</p>
+
+          <h4>Criativo, destino e CTA</h4>
+          <p>Suba as variações de criativo do Módulo 05, aponte pro destino certo (LP ou Direct) e confira se o CTA da campanha bate com o CTA que está dentro do próprio criativo — inconsistência aqui confunde quem clica.</p>
+
+          <ul class="checklist">
+            <li>Entendi a estrutura de uma campanha</li>
+            <li>Defini o objetivo da campanha</li>
+            <li>Configurei público e orçamento</li>
+            <li>Subi criativo, destino e CTA</li>
+          </ul>
+        </div>
+
+        <div id="mod7-p2" class="page-block">
+          <div class="page-tag">Página 02</div>
+          <h3>Lançamento na prática</h3>
+
+          <div class="step-list">
+            <div class="step-item"><strong>Montar a campanha dentro da plataforma</strong><p>Siga a ordem: campanha → conjunto de anúncios → anúncio, preenchendo com tudo que você definiu na página anterior.</p></div>
+            <div class="step-item"><strong>Revisar todas as configurações</strong><p>Confira objetivo, público, orçamento, posicionamento, criativo e destino um por um antes de publicar.</p></div>
+            <div class="step-item"><strong>Conferir rastreamento</strong><p>Verifique se o pixel ou tag de rastreamento está instalado corretamente na sua LP — sem isso, você não consegue medir o que realmente aconteceu depois do clique.</p></div>
+            <div class="step-item"><strong>Publicar</strong><p>Depois de revisado, publique. A plataforma leva algumas horas em fase de aprendizado antes de otimizar de verdade — não julgue os primeiros resultados cedo demais.</p></div>
+          </div>
+
+          <div class="page-tag" style="margin-top:30px;">Checklist pré-lançamento</div>
+          <ul class="checklist">
+            <li>Produto pronto (Módulo 01 e 02)</li>
+            <li>Público e hipótese de segmentação definidos (Módulo 04)</li>
+            <li>Criativo pronto e revisado (Módulo 05)</li>
+            <li>Landing Page ou Direct configurado (Módulo 06)</li>
+            <li>Orçamento definido e separado</li>
+            <li>Rastreamento instalado e testado</li>
+          </ul>
+        </div>
+
+        <div id="mod7-p3" class="page-block">
+          <div class="page-tag">Página 03</div>
+          <h3>Entendendo as métricas</h3>
+          <p class="lede">Aqui não é apenas "o que é cada métrica", mas o que cada número pode estar indicando sobre o seu funil.</p>
+
+          <div class="example-row">
+            <div class="example-card">
+              <div class="ex-label">Impressões</div>
+              <p>Quantas vezes seu anúncio foi exibido. Mostra alcance bruto, não qualidade.</p>
+            </div>
+            <div class="example-card">
+              <div class="ex-label">Alcance</div>
+              <p>Quantas pessoas diferentes viram o anúncio, sem contar repetições.</p>
+            </div>
+            <div class="example-card">
+              <div class="ex-label">CPM</div>
+              <p>Custo a cada mil impressões. Indica o quão "caro" está o seu público na plataforma.</p>
+            </div>
+            <div class="example-card">
+              <div class="ex-label">CTR</div>
+              <p>Taxa de cliques. Indica se o criativo está realmente chamando atenção de quem vê.</p>
+            </div>
+            <div class="example-card">
+              <div class="ex-label">CPC</div>
+              <p>Custo por clique. Mostra quanto está custando trazer uma pessoa até sua página.</p>
+            </div>
+            <div class="example-card">
+              <div class="ex-label">Cliques</div>
+              <p>Quantas vezes as pessoas clicaram no anúncio — o primeiro sinal real de interesse.</p>
+            </div>
+            <div class="example-card">
+              <div class="ex-label">Visualizações da LP</div>
+              <p>Quantas pessoas realmente abriram sua Landing Page depois de clicar.</p>
+            </div>
+            <div class="example-card">
+              <div class="ex-label">Checkout</div>
+              <p>Quantas pessoas chegaram até a tela de pagamento — sinal forte de intenção de compra.</p>
+            </div>
+          </div>
+
+          <p>Compras é o número final: quantas pessoas, de fato, converteram em cliente. Todos os números anteriores existem pra te ajudar a entender por que esse número está alto ou baixo.</p>
+
+          <ul class="checklist">
+            <li>Entendi o que cada métrica representa</li>
+            <li>Entendi que métrica isolada não conta a história toda</li>
+            <li>Pronto pra analisar os dados da minha campanha</li>
+          </ul>
+        </div>
+
+        <div id="mod7-p4" class="page-block">
+          <div class="page-tag">Página 04</div>
+          <h3>Analisando os dados</h3>
+          <p>Depois que a campanha rodou por pelo menos 24-48h com orçamento suficiente, é hora de perguntar, nessa ordem:</p>
+
+          <div class="step-list">
+            <div class="step-item"><strong>O anúncio está chamando atenção?</strong><p>Olhe o CTR. Se está baixo, o problema provavelmente está no criativo — gancho fraco ou imagem que não para o scroll.</p></div>
+            <div class="step-item"><strong>O público está respondendo?</strong><p>Olhe CPM e CTR juntos. CPM muito alto pode indicar público mal segmentado ou concorrência forte nesse nicho.</p></div>
+            <div class="step-item"><strong>As pessoas estão clicando?</strong><p>Se o CTR está bom mas os cliques não convertem em nada depois, o problema não está mais no criativo — está no que vem a seguir.</p></div>
+            <div class="step-item"><strong>A LP está recebendo tráfego?</strong><p>Compare cliques no anúncio com visualizações da LP. Se o número cai muito, pode haver problema técnico (link quebrado, página lenta).</p></div>
+            <div class="step-item"><strong>As pessoas estão avançando?</strong><p>Veja quantos visitantes da LP chegam ao checkout. Se poucos avançam, a página não está convencendo — revise copy e oferta.</p></div>
+            <div class="step-item"><strong>Existem checkouts? Existem compras?</strong><p>Se existe checkout mas não existe compra, o problema pode estar no preço, na garantia ou em alguma objeção não resolvida.</p></div>
+            <div class="step-item"><strong>Onde está o possível gargalo?</strong><p>O problema pode estar no criativo, no público, na oferta, na LP ou no checkout — a sequência de perguntas acima existe justamente pra você isolar qual etapa está travando o funil.</p></div>
+          </div>
+
+          <div class="context-box">
+            <div class="cb-label">💡 Contexto importante</div>
+            <p>Você não está analisando números pra impressionar ninguém. Está analisando pra descobrir exatamente qual peça do funil precisa de ajuste — criativo, público, oferta, LP ou checkout.</p>
+          </div>
+
+          <ul class="checklist">
+            <li>Sei fazer as perguntas certas sobre a campanha</li>
+            <li>Sei identificar em qual etapa está o gargalo</li>
+            <li>Pronto pra testar, validar e otimizar</li>
+          </ul>
+        </div>
+
+        <div id="mod7-p5" class="page-block">
+          <div class="page-tag">Página 05</div>
+          <h3>Testar → Validar → Otimizar</h3>
+          <p class="lede">Aqui fecha o ciclo. É esse loop que transforma uma campanha aleatória em uma máquina de vendas previsível.</p>
+
+          <div class="flow-vertical">
+            <div class="fv-step">
+              <div class="fv-icon">🧪</div>
+              <div class="fv-label">Testar</div>
+            </div>
+            <div class="fv-connector"></div>
+            <div class="fv-step">
+              <div class="fv-icon">📊</div>
+              <div class="fv-label">Analisar</div>
+            </div>
+            <div class="fv-connector"></div>
+            <div class="fv-step">
+              <div class="fv-icon">✅</div>
+              <div class="fv-label">Validar</div>
+            </div>
+            <div class="fv-connector"></div>
+            <div class="fv-step">
+              <div class="fv-icon">⚙️</div>
+              <div class="fv-label">Otimizar</div>
+            </div>
+          </div>
+
+          <h4>Testar</h4>
+          <p>Colocar a hipótese no mercado — sua campanha, com seu público, criativo e oferta, rodando com dinheiro real.</p>
+
+          <h4>Analisar</h4>
+          <p>Observar os dados reais gerados, usando as perguntas da página anterior pra entender o que está acontecendo em cada etapa do funil.</p>
+
+          <h4>Validar</h4>
+          <p>Identificar se existem sinais suficientes de que a estrutura funciona — cliques consistentes, chegada ao checkout, alguma venda gerada. Validação não significa "está perfeito", significa "está no caminho certo pra escalar".</p>
+
+          <h4>Otimizar</h4>
+          <p>Ajustar os pontos fracos e testar novamente. E saber quando fazer o quê:</p>
+
+          <ul class="checklist">
+            <li>Manter — quando os números estão bons, não mexa</li>
+            <li>Ajustar — quando um ponto específico está fraco (criativo, público, oferta)</li>
+            <li>Pausar — quando o desempenho está muito abaixo do esperado</li>
+            <li>Criar nova hipótese — quando o ajuste simples não resolveu</li>
+            <li>Repetir o teste — colocar a nova versão no ar e reiniciar o ciclo</li>
+          </ul>
+
+          <div class="result-panel">
+            <div class="rp-tag">Resultado do módulo 07</div>
+            <ul>
+              <li>Campanha criada e lançada</li>
+              <li>Dados coletados e métricas analisadas</li>
+              <li>Hipóteses testadas e validação em andamento</li>
+              <li>Ciclo de otimização dominado</li>
+              <li>Base pronta para o Módulo 08</li>
+            </ul>
+            <div class="cta-next-eyebrow">Módulo concluído · Último módulo</div>
+            <button class="cta-next" onclick="pta_scrollToId('mod8')">Ir para Módulo 08 — Plano de Ação →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="mod8">
+        <div class="mod-header">
+          <div class="mod-eyebrow">Módulo 08 · Encerramento</div>
+          <h2>Plano de Ação e Execução</h2>
+          <p class="mod-desc">Objetivo deste módulo: fazer você sair do treinamento e entrar em execução imediatamente.</p>
+        </div>
+
+        <div id="mod8-p1" class="page-block">
+          <div class="page-tag">Página 01</div>
+          <h3>Parabéns, você chegou até aqui</h3>
+          <p class="lede">De fato colocamos a mão na massa e entregamos toda a metodologia pronta. Do fundo do coração: você ficou até o final do treinamento, não pulou nenhum módulo e nenhuma página. Isso, sozinho, já te coloca à frente da maioria.</p>
+
+          <h4>O que foi construído</h4>
+          <p>Ao longo do PTA, você saiu de "não sei nem por onde começar" pra ter, na prática: um nicho validado com dado real, uma dor específica escolhida, um produto estruturado, uma oferta profissional, um público mapeado, criativos prontos, uma Landing Page de alta conversão e uma campanha rodando com métricas sendo analisadas.</p>
+
+          <h4>A evolução desde o Módulo 01</h4>
+          <p>Você começou sem nicho definido e termina com uma operação completa: Produto → Tráfego → Aquisição, todos os três pilares em pé, se sustentando um no outro.</p>
+
+          <h4>Mudança de mentalidade</h4>
+          <p>Antes de seguir, uma última coisa importante: não existe dinheiro fácil, e ninguém aperta um botão e vê dinheiro cair do nada. O que muda o jogo é pensar em ecossistema — criar mais de um produto, testar mais de uma oferta, tratar isso como um negócio de verdade, não como uma aposta única.</p>
+
+          <ul class="checklist">
+            <li>Reconheço tudo que construí até aqui</li>
+            <li>Entendo a evolução desde o Módulo 01</li>
+            <li>Estou com a mentalidade certa pra seguir</li>
+          </ul>
+        </div>
+
+        <div id="mod8-p2" class="page-block">
+          <div class="page-tag">Página 02</div>
+          <h3>Toda a metodologia que você construiu</h3>
+          <p>Resumo completo do PTA — tudo que você e a metodologia construíram juntos, do início ao fim:</p>
+
+          <ul class="checklist">
+            <li>Nicho</li>
+            <li>Dor</li>
+            <li>Produto</li>
+            <li>Oferta</li>
+            <li>Tráfego (fundamentos e plataforma)</li>
+            <li>Público</li>
+            <li>Segmentação</li>
+            <li>Criativo</li>
+            <li>Landing Page</li>
+            <li>Campanha</li>
+            <li>Métricas</li>
+          </ul>
+
+          <p>Tudo isso organizado em um único checklist final — a estrutura completa de um negócio digital, do zero, pronta pra rodar.</p>
+        </div>
+
+        <div id="mod8-p3" class="page-block">
+          <div class="page-tag">Página 03</div>
+          <h3>Plano de ação — próximas 48 horas</h3>
+          <p class="lede">Um plano claro do que fazer a partir de agora, sem enrolação:</p>
+
+          <h4>Hoje</h4>
+          <ul class="checklist">
+            <li>Revisar tudo o que foi construído nos 8 módulos</li>
+            <li>Corrigir pendências que ficaram em aberto</li>
+          </ul>
+
+          <h4>Amanhã</h4>
+          <ul class="checklist">
+            <li>Configurar a campanha (ou revisar a que já está no ar)</li>
+            <li>Revisar a Landing Page com olhar crítico</li>
+            <li>Conferir se o rastreamento está funcionando</li>
+            <li>Publicar (ou manter rodando) e acompanhar as primeiras métricas</li>
+          </ul>
+
+          <div class="context-box">
+            <div class="cb-label">💡 Contexto importante</div>
+            <p>O plano de 48h não é sobre ter tudo perfeito — é sobre garantir que sua estrutura está de fato no ar, gerando dado real, em vez de ficar presa "quase pronta" pra sempre.</p>
+          </div>
+        </div>
+
+        <div id="mod8-p4" class="page-block">
+          <div class="page-tag">Página 04</div>
+          <h3>Próximas coordenadas</h3>
+          <p>Alguns princípios pra levar com você depois que o treinamento acabar:</p>
+
+          <ul class="checklist">
+            <li>Não trocar de oferta toda semana</li>
+            <li>Não mudar criativo antes de ter dados suficientes</li>
+            <li>Seguir o processo: testar → validar → otimizar → escalar</li>
+          </ul>
+
+          <div class="result-panel">
+            <div class="rp-tag">🏆 Resultado Final</div>
+            <p style="margin-bottom:14px;">De fato colocamos a mão na massa e entregamos toda a metodologia pronta. Você termina o PTA com:</p>
+            <ul>
+              <li>Produto criado</li>
+              <li>Oferta criada</li>
+              <li>Público definido</li>
+              <li>Criativo desenvolvido</li>
+              <li>Landing Page pronta</li>
+              <li>Campanha pronta</li>
+              <li>Conhecimento das métricas</li>
+              <li>Plano de ação</li>
+              <li>Próximos passos definidos</li>
+            </ul>
+          </div>
+
+          <p class="pitch-close" style="margin-top:40px;">Não desista nunca. Não pare — mesmo se a concorrência estiver pegando pesado. Pode ser só uma fase ruim, mas você é capaz de virar o jogo.</p>
+
+          <div class="cta-next-eyebrow" style="margin-top:40px;">Você completou os 8 módulos e os 3 pilares do PTA!</div>
+          <button class="cta-next" onclick="pta_goView('progress')">Ver meu progresso completo →</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="view" id="view-progress">
+      <section class="section">
+        <div class="mod-header">
+          <div class="mod-eyebrow">Seu Progresso</div>
+          <h2>Acompanhe sua jornada completa</h2>
+          <p class="mod-desc">Diagnóstico premium do seu aprendizado no PTA. Veja exatamente onde você está e o que falta.</p>
+        </div>
+
+        <div class="page-block" style="margin-top:48px;">
+          <h3>Status Geral — Pilares do PTA</h3>
+          <p style="color:var(--muted);margin-bottom:32px;">Sua estrutura de marketing digital em tempo real:</p>
+
+          <div class="pta-progress" style="gap:20px;margin-bottom:48px;">
+            <div class="pp-row" style="align-items:flex-start;flex-direction:column;gap:8px;">
+              <div style="display:flex;align-items:center;gap:12px;width:100%;">
+                <span class="pp-letter" style="font-size:24px;">P</span>
+                <div style="flex:1;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <span style="color:var(--paper);font-weight:800;font-size:16px;">Produto</span>
+                    <span class="pp-pct">100%</span>
+                  </div>
+                  <div class="pp-track"><div class="pp-fill" style="width:100%;"></div></div>
+                </div>
+              </div>
+              <p style="color:var(--muted);font-size:13px;margin-left:48px;">Nicho validado • Dor identificada • Produto estruturado • Oferta pronta</p>
+            </div>
+
+            <div class="pp-row" style="align-items:flex-start;flex-direction:column;gap:8px;">
+              <div style="display:flex;align-items:center;gap:12px;width:100%;">
+                <span class="pp-letter" style="font-size:24px;">T</span>
+                <div style="flex:1;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <span style="color:var(--paper);font-weight:800;font-size:16px;">Tráfego</span>
+                    <span class="pp-pct">100%</span>
+                  </div>
+                  <div class="pp-track"><div class="pp-fill" style="width:100%;"></div></div>
+                </div>
+              </div>
+              <p style="color:var(--muted);font-size:13px;margin-left:48px;">Conceito entendido • Plataforma escolhida • Mecânica dominada</p>
+            </div>
+
+            <div class="pp-row" style="align-items:flex-start;flex-direction:column;gap:8px;">
+              <div style="display:flex;align-items:center;gap:12px;width:100%;">
+                <span class="pp-letter" style="font-size:24px;">A</span>
+                <div style="flex:1;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                    <span style="color:var(--paper);font-weight:800;font-size:16px;">Aquisição</span>
+                    <span class="pp-pct">100%</span>
+                  </div>
+                  <div class="pp-track"><div class="pp-fill" style="width:100%;"></div></div>
+                </div>
+              </div>
+              <p style="color:var(--muted);font-size:13px;margin-left:48px;">Landing page criada • Copy escrita • Garantia definida • Pronto pra vender</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-block">
+          <h3>Módulos Concluídos</h3>
+          <p style="color:var(--muted);margin-bottom:28px;">Todos os módulos que você completou no PTA:</p>
+
+          <div class="definition-grid" style="margin-bottom:32px;">
+            <div class="definition-card" style="background:rgba(95,231,221,0.1);border-color:var(--accent);">
+              <div class="dc-title">✓ Módulo 01</div>
+              <div class="dc-resumo">Descoberta da Oportunidade</div>
+              <div class="dc-ex">Nicho validado • Dor específica encontrada • 5/5 páginas</div>
+            </div>
+            <div class="definition-card" style="background:rgba(95,231,221,0.1);border-color:var(--accent);">
+              <div class="dc-title">✓ Módulo 02</div>
+              <div class="dc-resumo">Construção do Produto</div>
+              <div class="dc-ex">Estrutura 5-7 módulos • Oferta estruturada • 5/5 páginas</div>
+            </div>
+            <div class="definition-card" style="background:rgba(95,231,221,0.1);border-color:var(--accent);">
+              <div class="dc-title">✓ Módulo 03</div>
+              <div class="dc-resumo">Fundamentos do Tráfego</div>
+              <div class="dc-ex">Plataforma escolhida • Mecânica entendida • 5/5 páginas</div>
+            </div>
+            <div class="definition-card" style="background:rgba(95,231,221,0.1);border-color:var(--accent);">
+              <div class="dc-title">✓ Módulo 04</div>
+              <div class="dc-resumo">Público e Segmentação</div>
+              <div class="dc-ex">Hipótese de público criada • Segmentação pronta • 4/4 páginas</div>
+            </div>
+            <div class="definition-card" style="background:rgba(95,231,221,0.1);border-color:var(--accent);">
+              <div class="dc-title">✓ Módulo 05</div>
+              <div class="dc-resumo">Criativos</div>
+              <div class="dc-ex">Estrutura de criativo dominada • Variações criadas • 5/5 páginas</div>
+            </div>
+            <div class="definition-card" style="background:rgba(95,231,221,0.1);border-color:var(--accent);">
+              <div class="dc-title">✓ Módulo 06</div>
+              <div class="dc-resumo">Aquisição</div>
+              <div class="dc-ex">Landing page pronta • Copy finalizada • 5/5 páginas</div>
+            </div>
+            <div class="definition-card" style="background:rgba(95,231,221,0.1);border-color:var(--accent);">
+              <div class="dc-title">✓ Módulo 07</div>
+              <div class="dc-resumo">Campanhas + Métricas</div>
+              <div class="dc-ex">Campanha lançada • Métricas analisadas • 5/5 páginas</div>
+            </div>
+            <div class="definition-card" style="background:rgba(95,231,221,0.1);border-color:var(--accent);">
+              <div class="dc-title">✓ Módulo 08</div>
+              <div class="dc-resumo">Plano de Ação e Execução</div>
+              <div class="dc-ex">Plano de 48h definido • Próximos passos claros • 4/4 páginas</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-block">
+          <h3>Seu Diagnóstico Premium — O que você conquistou</h3>
+
+          <div class="result-panel" style="background:linear-gradient(135deg, rgba(95,231,221,0.08) 0%, transparent 100%);border-color:var(--accent);">
+            <div class="rp-tag">✓ ESTRUTURA COMPLETA</div>
+            <ul style="margin-bottom:20px;">
+              <li>Nicho de mercado validado com dados reais</li>
+              <li>Dor específica e urgente do seu público identificada</li>
+              <li>Produto digital estruturado (5-7 módulos)</li>
+              <li>Oferta profissional com nome, promessa e benefícios</li>
+              <li>Landing page de alta conversão criada</li>
+              <li>Copy persuasivo com headline + benefícios + garantia</li>
+              <li>Plataforma de tráfego escolhida e entendida</li>
+              <li>Fluxo completo: Anúncio → Página → Venda</li>
+            </ul>
+
+            <div class="rp-tag" style="margin-top:24px;">✓ PRÓXIMOS PASSOS</div>
+            <ul>
+              <li>Gravar o conteúdo dos módulos (ou usar IA)</li>
+              <li>Publicar produto em plataforma (Hotmart, Kiwify, Cakto)</li>
+              <li>Criar primeira campanha de tráfego pago</li>
+              <li>Lançar ao seu email (lista de 100-1000 pessoas)</li>
+              <li>Rodar Meta Ads com orçamento pequeno (R$ 50-100/dia)</li>
+              <li>Medir resultado e ajustar copy/LP conforme feedback</li>
+              <li>Escalar campanha quando perceber fit produto-mercado</li>
+              <li>Replicar modelo para próximos produtos</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="page-block">
+          <h3>Diagnóstico da sua situação agora</h3>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0;">
+            <div class="context-box">
+              <div class="cb-label">💪 Você JÁ tem</div>
+              <p>Estrutura completa de marketing • Produto pronto • Landing page • Conhecimento de tráfego • Oferta validada</p>
+            </div>
+            <div class="context-box" style="border-left-color:var(--cyan-bright);">
+              <div class="cb-label">🎯 Você ainda PRECISA</div>
+              <p>Gravar/criar conteúdo • Publicar plataforma • Listar email • Rodar primeira campanha • Gerar primeira venda</p>
+            </div>
+          </div>
+
+          <div class="stat-strip" style="margin-top:28px;">
+            <div class="stat">
+              <div class="num">100%</div>
+              <div class="lbl">Estrutura pronta</div>
+            </div>
+            <div class="stat">
+              <div class="num">8</div>
+              <div class="lbl">Módulos dominados</div>
+            </div>
+            <div class="stat">
+              <div class="num">38</div>
+              <div class="lbl">Páginas completadas</div>
+            </div>
+            <div class="stat">
+              <div class="num">0$</div>
+              <div class="lbl">Gasto até aqui</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-block">
+          <h3>Checklist Final — Antes de Lançar</h3>
+          <ul class="checklist" style="max-width:100%;">
+            <li>Produto estruturado em módulos claros</li>
+            <li>Landing page criada e testada</li>
+            <li>Copy escrito e revisado (100% claro)</li>
+            <li>Garantia definida (reduz risco do cliente)</li>
+            <li>Plataforma de pagamento integrada (Cakto, Hotmart, etc)</li>
+            <li>Pixel de rastreamento instalado</li>
+            <li>Email de boas-vindas pronto</li>
+            <li>Acesso ao produto pronto (arquivos, links, etc)</li>
+            <li>Primeira campanha preparada (copy de anúncio)</li>
+            <li>Orçamento separado (mínimo R$ 50-100/dia)</li>
+            <li>Mentalidade pronta: é testing, não é riqueza rápida</li>
+          </ul>
+        </div>
+
+        <div style="background:linear-gradient(135deg, rgba(255,215,0,0.04) 0%, transparent 100%);border:1.5px solid var(--line);border-radius:14px;padding:32px;margin-top:48px;text-align:center;">
+          <h4 style="color:var(--paper);margin-bottom:16px;font-size:24px;">Você está 100% pronto.</h4>
+          <p style="color:var(--muted);margin-bottom:24px;font-size:15px;">Agora o próximo passo é executar. Pegue seu produto, lance a primeira campanha e AÇÃO!</p>
+          <button class="cta-next" onclick="pta_goView('dashboard')">Voltar ao Dashboard Principal</button>
+        </div>
+
+      </section>
+    </div>
+
+    <div class="view" id="view-checklist">
+      <section class="section">
+        <div class="mod-header">
+          <div class="mod-eyebrow">Checklist Geral</div>
+          <h2>Biblioteca Completa do PTA</h2>
+          <p class="mod-desc">Todos os passos de cada módulo organizados em uma checklist master. Acompanhe exatamente o que você já fez e o que falta.</p>
+        </div>
+
+        <div class="page-block">
+          <div class="page-tag">Pilar P — Módulo 01</div>
+          <h3>Descoberta da Oportunidade</h3>
+          <p>Validação do nicho e identificação da dor específica que vai virar seu produto.</p>
+          <ul class="checklist">
+            <li>Entendi a fórmula P.T.A.</li>
+            <li>Entendi o conceito de "dor" vs "característica"</li>
+            <li>Escolhi um dos 4 tipos de nicho</li>
+            <li>Pesquisei na Biblioteca de Anúncios do Facebook</li>
+            <li>Validei que existe demanda real para o nicho</li>
+            <li>Rodei o prompt de mapeamento de dores no ChatGPT</li>
+            <li>Analisei as 30 maiores dores do nicho</li>
+            <li>Selecionei a dor mais urgente e monetizável</li>
+            <li>Passei no checklist de dor validada</li>
+            <li>Nicho e dor 100% prontos pro Módulo 02</li>
+          </ul>
+        </div>
+
+        <div class="page-block">
+          <div class="page-tag">Pilar P — Módulo 02</div>
+          <h3>Construção do Produto</h3>
+          <p>Transformar a dor em produto e estrutura de oferta pronta pra vender.</p>
+          <ul class="checklist">
+            <li>Entendi a diferença entre "produto genérico" e "produto que vende"</li>
+            <li>Defini o cenário ANTES (dor do cliente)</li>
+            <li>Defini o cenário DEPOIS (resultado esperado)</li>
+            <li>Criei frase de transformação clara</li>
+            <li>Rodei o prompt de transformação do ChatGPT</li>
+            <li>Selecionei o melhor nome de produto</li>
+            <li>Estruturei o produto em 5-7 módulos</li>
+            <li>Organizei os módulos em sequência lógica</li>
+            <li>Defini o objetivo de cada módulo</li>
+            <li>Removi conteúdo "fofoca" (tudo é prático)</li>
+            <li>Rodei o prompt de oferta do ChatGPT</li>
+            <li>Defini nome, promessa e benefícios do produto</li>
+            <li>Listei as 4 principais objeções + respostas</li>
+            <li>Criei uma garantia forte para o produto</li>
+            <li>Revisei geral da oferta (está clara e vende)</li>
+            <li>Produto 100% pronto pro Módulo 03</li>
+          </ul>
+        </div>
+
+        <div class="page-block">
+          <div class="page-tag">Pilar T — Módulo 03</div>
+          <h3>Fundamentos do Tráfego</h3>
+          <p>Entender tráfego, plataformas e escolher por onde começar.</p>
+          <ul class="checklist">
+            <li>Entendi o que é tráfego (pessoas chegando)</li>
+            <li>Entendi a diferença entre tráfego pago e orgânico</li>
+            <li>Visuei os números reais de conversão (10k → 12 vendas)</li>
+            <li>Entendi a ordem: Impressões → Cliques → Conversões → Vendas</li>
+            <li>Entendi tráfego NÃO é venda (tráfego é gente)</li>
+            <li>Conheci as plataformas Meta Ads e Google Ads</li>
+            <li>Entendi quando usar Meta Ads (geral, validação rápida)</li>
+            <li>Entendi quando usar Google Ads (busca específica)</li>
+            <li>Escolhi minha plataforma de entrada (Meta Ads)</li>
+            <li>Entendi o papel do tráfego no fluxo PTA</li>
+            <li>Pronto pra construir a landing page</li>
+          </ul>
+        </div>
+
+        <div class="page-block">
+          <div class="page-tag">Pilar T — Módulo 04</div>
+          <h3>Público e Segmentação</h3>
+          <p>Sair de "quero anunciar meu produto" para "sei exatamente quem quero alcançar e por quê".</p>
+          <ul class="checklist">
+            <li>Identifiquei o perfil do cliente ideal</li>
+            <li>Entendi o problema, desejo e momento de compra do cliente</li>
+            <li>Sei separar curioso de potencial comprador</li>
+            <li>Pesquisei onde meu público está</li>
+            <li>Identifiquei interesses e comportamentos</li>
+            <li>Usei o ChatGPT para mapear o público</li>
+            <li>Sei diferenciar público amplo de público qualificado</li>
+            <li>Identifico sinais de intenção de compra</li>
+            <li>Descobri quem realmente tem a dor que o produto resolve</li>
+            <li>Criei uma hipótese inicial de público</li>
+            <li>Segmentação pronta para teste</li>
+            <li>Pronto pro Módulo 05</li>
+          </ul>
+        </div>
+
+        <div class="page-block">
+          <div class="page-tag">Pilar T — Módulo 05</div>
+          <h3>Criativos</h3>
+          <p>Criar anúncios capazes de chamar atenção, comunicar a oferta e gerar o clique.</p>
+          <ul class="checklist">
+            <li>Entendi o que é um criativo e seu papel no tráfego</li>
+            <li>Entendi a lógica atenção → interesse → clique</li>
+            <li>Entendi o alinhamento entre criativo, oferta e público</li>
+            <li>Estruturei gancho, dor, solução, benefício, oferta e CTA</li>
+            <li>Usei o ChatGPT para gerar hooks, copies e variações</li>
+            <li>Adaptei a mensagem ao público definido no Módulo 04</li>
+            <li>Transformei a ideia em roteiro visual</li>
+            <li>Montei o anúncio com copy + visual</li>
+            <li>Criei ao menos 2-3 variações para teste</li>
+            <li>Revisei tudo antes de publicar</li>
+            <li>Pronto pro Módulo 06</li>
+          </ul>
+        </div>
+
+        <div class="page-block">
+          <div class="page-tag">Pilar A — Módulo 06</div>
+          <h3>Aquisição</h3>
+          <p>Converter tráfego em compradores com landing page, copy e garantia.</p>
+          <ul class="checklist">
+            <li>Entendi que aquisição NÃO é tráfego</li>
+            <li>Entendi os 4 pilares de aquisição (LP, Copy, Checkout, Garantia)</li>
+            <li>Conheci os 5 blocos essenciais de uma LP (Headline, Subheadline, Benefícios, CTA, FAQ)</li>
+            <li>Rodei o prompt de LP no ChatGPT</li>
+            <li>Criei o Headline claro e que promete resultado</li>
+            <li>Criei o Subheadline que reduz objeção</li>
+            <li>Listei 5-7 benefícios focados em resultado</li>
+            <li>Criei 3 variações de CTA</li>
+            <li>Criei FAQ com as 3 principais objeções</li>
+            <li>Criei uma garantia forte (30 dias, 7 dias, etc)</li>
+            <li>Revisei a LP inteira como visitante aleatório</li>
+            <li>Leitura leva 10 segundos e quer comprar</li>
+            <li>Landing Page 100% pronta pro lançamento</li>
+            <li>Checkout configurado e testado</li>
+            <li>Pixel de rastreamento instalado</li>
+            <li>Pronto pra primeira campanha</li>
+          </ul>
+        </div>
+
+        <div class="page-block">
+          <div class="page-tag">Pilar A — Módulo 07</div>
+          <h3>Campanhas + Métricas</h3>
+          <p>Pegar toda a estrutura construída e colocar no mercado, gerando dados reais.</p>
+          <ul class="checklist">
+            <li>Entendi a estrutura de uma campanha (campanha → conjunto → anúncio)</li>
+            <li>Defini o objetivo da campanha</li>
+            <li>Configurei público, orçamento e posicionamento</li>
+            <li>Subi criativo, destino e CTA</li>
+            <li>Revisei todas as configurações antes de publicar</li>
+            <li>Conferi o rastreamento instalado</li>
+            <li>Publiquei a campanha</li>
+            <li>Entendi impressões, alcance, CPM, CTR, CPC</li>
+            <li>Entendi cliques, visualizações de LP, checkout e compras</li>
+            <li>Sei identificar em qual etapa está o gargalo do funil</li>
+            <li>Testei, analisei, validei e otimizei o ciclo</li>
+            <li>Pronto pro Módulo 08</li>
+          </ul>
+        </div>
+
+        <div class="page-block">
+          <div class="page-tag">Módulo 08</div>
+          <h3>Plano de Ação e Execução</h3>
+          <p>Sair do treinamento e entrar em execução imediatamente.</p>
+          <ul class="checklist">
+            <li>Revisei tudo que construí nos 8 módulos</li>
+            <li>Corrigi as pendências que ficaram em aberto</li>
+            <li>Tenho um plano claro pras próximas 48 horas</li>
+            <li>Entendi os princípios de manter o processo (não trocar de oferta toda semana, não mudar criativo sem dado)</li>
+            <li>Sei o que fazer a seguir: testar → validar → otimizar → escalar</li>
+            <li>Tenho a estrutura COMPLETA de marketing digital pronta</li>
+          </ul>
+        </div>
+
+        <div class="page-block" style="margin-top:60px;padding-top:60px;border-top:2px solid var(--line);">
+          <div class="page-tag">Meta-Checklist</div>
+          <h3>Você terminou o PTA quando...</h3>
+          <ul class="checklist">
+            <li>Nicho validado com dado real de demanda</li>
+            <li>Dor específica e urgente escolhida</li>
+            <li>Produto estruturado em 5-7 módulos</li>
+            <li>Oferta profissional com nome, promessa, benefícios</li>
+            <li>Entende exatamente como tráfego funciona</li>
+            <li>Hipótese de público e segmentação criadas</li>
+            <li>Criativos prontos e testados</li>
+            <li>Landing page pronta pra receber tráfego</li>
+            <li>Copy com headline, subheadline, benefícios, CTA, FAQ</li>
+            <li>Garantia forte reduzindo risco do cliente</li>
+            <li>Checkout testado e funcionando</li>
+            <li>Campanha lançada e métricas sendo analisadas</li>
+            <li>Plano de ação para as próximas 48h definido</li>
+            <li>Você tem estrutura COMPLETA de marketing digital</li>
+          </ul>
+        </div>
+
+      </section>
+    </div>
+
+  </main>
+</div>
+
+<script>
+'use strict';
+
+var APP_STATE = {sidebarOpen:false,currentView:'dashboard',currentModule:null,ready:false};
+
+function safe_qs(sel){try{var el=document.querySelector(sel);return el||null;}catch(e){return null;}}
+function safe_qsa(sel){try{var els=document.querySelectorAll(sel);return els||[];}catch(e){return [];}}
+function safe_add(el, cls){try{if(el&&el.classList){el.classList.add(cls);}}catch(e){}}
+function safe_rem(el, cls){try{if(el&&el.classList){el.classList.remove(cls);}}catch(e){}}
+function safe_tog(el, cls){try{if(el&&el.classList){el.classList.toggle(cls);}}catch(e){}}
+
+function pta_goView(viewName){
+  if(!viewName||typeof viewName!=='string')return;
+  try{
+    var views=safe_qsa('.view');
+    for(var i=0;i<views.length;i++){safe_rem(views[i],'active');}
+    var target=safe_qs('#view-'+viewName);
+    if(target){
+      safe_add(target,'active');
+      APP_STATE.currentView=viewName;
+      try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}
+      pta_closeSidebar();
+    }
+  }catch(e){console.log('nav error');}
+}
+
+function pta_scrollToId(id){
+  if(!id||typeof id!=='string')return;
+  try{
+    var el=safe_qs('#'+id);
+    if(el){
+      try{el.scrollIntoView({behavior:'smooth'});}catch(e){el.scrollIntoView();}
+    }
+  }catch(e){console.log('scroll error');}
+}
+
+function pta_toggleSidebar(){
+  try{
+    var sidebar=safe_qs('#sidebar');
+    var overlay=safe_qs('#sidebarOverlay');
+    if(sidebar&&overlay){
+      APP_STATE.sidebarOpen=!APP_STATE.sidebarOpen;
+      safe_tog(sidebar,'open');
+      safe_tog(overlay,'show');
+      try{document.body.style.overflow=APP_STATE.sidebarOpen?'hidden':'';}catch(e){}
+    }
+  }catch(e){console.log('sidebar toggle error');}
+}
+
+function pta_closeSidebar(){
+  try{
+    var sidebar=safe_qs('#sidebar');
+    var overlay=safe_qs('#sidebarOverlay');
+    if(sidebar&&overlay){
+      safe_rem(sidebar,'open');
+      safe_rem(overlay,'show');
+      APP_STATE.sidebarOpen=false;
+      try{document.body.style.overflow='';}catch(e){}
+    }
+  }catch(e){console.log('sidebar close error');}
+}
+
+function setup_safety_nets(){
+  try{
+    document.addEventListener('keydown',function(e){
+      try{if(e.key==='Escape'||e.keyCode===27){pta_closeSidebar();}}catch(e){}
+    });
+  }catch(e){}
+  try{
+    var resizeTimer=null;
+    window.addEventListener('resize',function(){
+      try{
+        clearTimeout(resizeTimer);
+        resizeTimer=setTimeout(function(){
+          try{if(window.innerWidth>900){pta_closeSidebar();}}catch(e){}
+        },150);
+      }catch(e){}
+    });
+  }catch(e){}
+}
+
+function setup_events(){
+  try{
+    var menuItems=safe_qsa('[data-view]');
+    for(var i=0;i<menuItems.length;i++){
+      (function(item){
+        item.addEventListener('click',function(e){
+          try{e.preventDefault();var v=this.getAttribute('data-view');if(v)pta_goView(v);}catch(e){}
+        });
+      })(menuItems[i]);
+    }
+  }catch(e){}
+
+  try{
+    var toggles=safe_qsa('.mod-toggle');
+    for(var i=0;i<toggles.length;i++){
+      (function(toggle){
+        toggle.addEventListener('click',function(e){
+          try{e.preventDefault();var p=this.nextElementSibling;if(p){safe_tog(this,'expanded');safe_tog(p,'open');}}catch(e){}
+        });
+      })(toggles[i]);
+    }
+  }catch(e){}
+
+  try{
+    var links=safe_qsa('.page-link');
+    for(var i=0;i<links.length;i++){
+      (function(link){
+        link.addEventListener('click',function(e){
+          try{
+            e.preventDefault();
+            var pg=this.getAttribute('data-page');
+            if(pg){
+              var all=safe_qsa('.page-link');
+              for(var j=0;j<all.length;j++){safe_rem(all[j],'active-page');}
+              safe_add(this,'active-page');
+              pta_goView('modules');
+              setTimeout(function(){pta_scrollToId(pg);},50);
+              pta_closeSidebar();
+            }
+          }catch(e){}
+        });
+      })(links[i]);
+    }
+  }catch(e){}
+
+  try{
+    var quizzes=safe_qsa('.quiz');
+    for(var i=0;i<quizzes.length;i++){
+      (function(quiz){
+        var opts=quiz.querySelectorAll('.quiz-opt');
+        for(var j=0;j<opts.length;j++){
+          (function(opt){
+            opt.addEventListener('click',function(e){
+              try{e.preventDefault();var ans=this.getAttribute('data-answer');if(ans){var allO=quiz.querySelectorAll('.quiz-opt');for(var k=0;k<allO.length;k++){safe_rem(allO[k],'chosen');}safe_add(this,'chosen');var allA=quiz.querySelectorAll('.quiz-answer');for(var k=0;k<allA.length;k++){safe_rem(allA[k],'show');}var target=quiz.querySelector('[data-for="'+ans+'"]');if(target){safe_add(target,'show');}}}catch(e){}
+            });
+          })(opts[j]);
+        }
+      })(quizzes[i]);
+    }
+  }catch(e){}
+
+  try{
+    var items=safe_qsa('.checklist li');
+    for(var i=0;i<items.length;i++){
+      (function(item){
+        item.addEventListener('click',function(){try{safe_tog(this,'checked');}catch(e){}});
+      })(items[i]);
+    }
+  }catch(e){}
+
+  try{
+    var menuBtn=safe_qs('#menuBtn');
+    if(menuBtn){
+      menuBtn.addEventListener('click',function(e){try{e.preventDefault();}catch(e){}pta_toggleSidebar();});
+      try{menuBtn.setAttribute('data-bound','1');}catch(e){}
+    }
+  }catch(e){}
+
+  try{
+    var sidebarOverlay=safe_qs('#sidebarOverlay');
+    if(sidebarOverlay){sidebarOverlay.addEventListener('click',pta_closeSidebar);}
+  }catch(e){}
+}
+
+function hide_intro(){
+  try{
+    var overlay=safe_qs('#introOverlay');
+    if(overlay){
+      setTimeout(function(){
+        try{safe_add(overlay,'hide');}catch(e){}
+      },2400);
+    }
+  }catch(e){}
+}
+
+function pta_boot(){
+  if(APP_STATE.ready)return;
+  APP_STATE.ready=true;
+  try{hide_intro();}catch(e){console.log('intro: '+(e&&e.message));}
+  try{setup_events();}catch(e){console.log('events: '+(e&&e.message));}
+  try{setup_safety_nets();}catch(e){console.log('safety: '+(e&&e.message));}
+  try{console.log('✓ PTA ready');}catch(e){}
+}
+
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',pta_boot);
+}else if(document.readyState==='interactive'){
+  setTimeout(pta_boot,100);
+}else{
+  pta_boot();
+}
+
+window.addEventListener('load',function(){
+  try{if(!APP_STATE.ready){pta_boot();}}catch(e){}
+});
+
+/* Rede de segurança final: se por qualquer motivo (script bloqueado,
+   erro de terceiros, hosting que injeta algo estranho) o boot nunca
+   rodou até aqui, tenta de novo sozinho. O atributo data-bound garante
+   que o clique do menu NUNCA seja vinculado duas vezes — se fosse
+   vinculado 2x, cada toque abriria e fecharia o menu no mesmo
+   instante, parecendo que o botão não faz nada. */
+setTimeout(function(){
+  try{
+    if(!APP_STATE.ready){pta_boot();}
+    var menuBtnCheck=document.querySelector('#menuBtn');
+    if(menuBtnCheck&&!menuBtnCheck.getAttribute('data-bound')){
+      menuBtnCheck.setAttribute('data-bound','1');
+      menuBtnCheck.addEventListener('click',function(e){
+        try{e.preventDefault();}catch(e){}
+        pta_toggleSidebar();
+      });
+    }
+  }catch(e){}
+},1500);
+</script>
+
+</body>
+</html>
